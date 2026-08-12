@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jin-Soo Son · Personal Homepage</title>
+<link rel="icon" type="image/png" href="mascot.png">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f2f8f2;
+    --bg-mint:#e9f5ec;
+    --card:#ffffff;
+    --line:rgba(16,90,50,.12);
+    --text:#12261a;
+    --muted:#5c7367;
+    --brand:#16a34a;
+    --brand-2:#0ea371;
+    --brand-3:#65b741;
+    --leaf:#84cc16;
+    --glow:0 18px 44px rgba(22,163,74,.18);
+    --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Apple SD Gothic Neo",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:12px}
+  h2.section-title{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .section-sub{color:var(--muted);margin-top:10px;max-width:620px}
+
+  /* NAV / TABS */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px;cursor:pointer}
+  .logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--leaf));box-shadow:0 0 16px rgba(101,183,65,.6)}
+  .logo .mascot{height:34px;width:auto;display:block;filter:drop-shadow(0 2px 4px rgba(16,90,50,.25))}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .tab-btn{color:var(--muted);font-size:14px;font-weight:600;transition:.2s;background:none;border:0;cursor:pointer;padding:9px 15px;border-radius:999px;font-family:inherit}
+  .tab-btn:hover{color:var(--brand);background:var(--bg-soft)}
+  .tab-btn.active{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-3))}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+
+  /* HERO banner (persistent) */
+  .hero{position:relative;padding:70px 0 60px;overflow:hidden;background:linear-gradient(180deg,var(--bg-mint),var(--bg));border-bottom:1px solid var(--line)}
+  .hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000 40%,transparent 100%);opacity:.6}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;z-index:0}
+  .orb.a{width:360px;height:360px;background:var(--brand);top:-160px;right:-60px}
+  .orb.b{width:300px;height:300px;background:var(--leaf);bottom:-160px;left:-100px}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:130px 1fr;gap:34px;align-items:center}
+  .headshot{width:130px;height:130px;border-radius:24px;display:grid;place-items:center;font-size:48px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--leaf));box-shadow:var(--glow)}
+  .hero h1{font-size:clamp(28px,4.6vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+  .hero .role{color:var(--brand);font-weight:700;font-size:clamp(14px,2.2vw,17px);margin-top:6px}
+  .hero p.lead{margin-top:12px;max-width:560px;font-size:15px;color:var(--muted)}
+
+  /* PANELS */
+  .panels{padding:56px 0 90px;min-height:52vh}
+  .panel{display:none;animation:fade .5s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .panel-head{margin-bottom:8px}
+
+  /* PROFILE */
+  .profile-hero{display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center}
+  .headshot{width:150px;height:150px;border-radius:24px;overflow:hidden;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--leaf));box-shadow:var(--glow)}
+  .headshot img{width:100%;height:100%;object-fit:cover}
+  .profile-hero h1{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+  .profile-hero .role{color:var(--brand);font-weight:700;margin-top:7px;font-size:16px}
+  .profile-hero .tagline{color:var(--muted);margin-top:11px;font-size:15px;max-width:520px}
+  .quick-links{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .quick-links a{font-size:13px;font-weight:700;color:var(--brand);border:1px solid var(--line);padding:7px 14px;border-radius:999px;transition:.2s}
+  .quick-links a:hover{background:var(--brand);color:#fff;transform:translateY(-1px)}
+
+  /* HOME */
+  #home.active{min-height:calc(100vh - 156px);display:flex;flex-direction:column;justify-content:center}
+  .home-hero{display:grid;grid-template-columns:190px 1fr auto;gap:42px;align-items:center;width:100%}
+  .home-hero .headshot{width:190px;height:190px;border-radius:50%;box-shadow:0 12px 30px rgba(16,90,50,.16)}
+  .mascots{display:flex;align-items:flex-end;gap:4px}
+  .mchar{width:80px;height:auto;filter:drop-shadow(0 6px 10px rgba(16,90,50,.18));animation:bob 3.4s ease-in-out infinite}
+  .mchar.m1{width:120px;animation-delay:0s}
+  .mchar.m2{width:74px;animation-delay:.5s}
+  .mchar.m3{width:82px;animation-delay:1s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .home-id h1{font-size:clamp(30px,4.4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
+  .home-id .role{color:var(--brand);font-weight:700;margin-top:14px;font-size:16px;line-height:1.75}
+  .home-intro{color:#2c4034;font-size:16px;line-height:1.8;margin:22px 0 0;text-align:left;max-width:none}
+  .home-id .quick-links{margin-top:24px}
+  .home-news{margin-top:46px}
+  .home-news-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(22,163,74,.28);padding-bottom:10px}
+  .home-news-head h3{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  .news-more{background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s}
+  .news-more:hover{color:var(--brand)}
+  .home-news-item{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;color:var(--text);cursor:pointer;transition:.2s}
+  .home-news-item:hover{color:var(--brand);padding-left:6px}
+  .n-thumb{display:block;margin-top:12px;max-width:340px;width:100%;border-radius:12px;border:1px solid var(--line)}
+  .btn-cta{padding:12px 26px;border-radius:12px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;border:1px solid transparent;transition:.25s}
+  .btn-cta.ghost{background:#fff;border-color:var(--line);color:var(--brand)}
+  .btn-cta:hover{transform:translateY(-2px);box-shadow:var(--glow)}
+
+  /* ABOUT */
+  .about-body{margin-top:30px;font-size:16px;color:#2c4034}
+  .about-body p{margin-bottom:16px}
+  .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .icard{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 22px rgba(16,90,50,.05);transition:.3s}
+  .icard:hover{transform:translateY(-5px);border-color:rgba(22,163,74,.35)}
+  .icard .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:linear-gradient(135deg,var(--bg-mint),#fff);border:1px solid var(--line)}
+  .icard h4{font-size:16px;font-weight:800;margin-bottom:6px}
+  .icard p{font-size:13.5px;color:var(--muted)}
+  .topics{margin-top:34px}
+  .tcard{display:grid;grid-template-columns:58px 1fr;gap:24px;align-items:start;padding:34px 0;border-top:1px solid var(--line)}
+  .tcard:first-child{border-top:0;padding-top:10px}
+  .tnum{font-size:38px;font-weight:900;line-height:1;color:transparent;background:linear-gradient(135deg,var(--brand),var(--leaf));-webkit-background-clip:text;background-clip:text}
+  .tcard h4{font-size:21px;font-weight:800;line-height:1.35;margin-bottom:12px;letter-spacing:-.01em}
+  .tcard p{font-size:15.5px;color:#2c4034;line-height:1.85;margin-bottom:14px}
+  .tcard p:last-child{margin-bottom:0}
+  .tcard .t-fig{display:block;width:100%;max-width:560px;border-radius:14px;border:1px solid var(--line);margin-top:6px}
+  .tcard .t-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .tcard .t-tags span{font-size:11.5px;font-weight:700;color:var(--brand);border:1px solid rgba(22,163,74,.28);padding:4px 11px;border-radius:999px;background:rgba(22,163,74,.06)}
+
+  /* NEWS */
+  .news-list{margin-top:26px;border-top:1px solid var(--line)}
+  .news{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;padding:16px 4px;border-bottom:1px solid var(--line);transition:.25s}
+  .news:hover{background:var(--bg-soft);padding-left:14px}
+  .news .date{color:var(--brand);font-size:13px;font-weight:700}
+  .news .n-title{font-weight:600;font-size:15px;line-height:1.5}
+  .news .n-title a{color:var(--brand);text-decoration:none}
+  .news .n-title a:hover{text-decoration:underline}
+  .n-venue{color:var(--muted);font-size:13px;font-style:italic;margin-top:4px}
+  .n-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:6px;margin-right:9px;vertical-align:middle;text-transform:uppercase;white-space:nowrap}
+  .n-tag.published{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-3))}
+  .n-tag.accepted{color:var(--brand);background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.35)}
+  .n-tag.appointment{color:#b45309;background:rgba(245,158,11,.16)}
+  .n-tag.award{color:#b45309;background:rgba(245,158,11,.16)}
+  .n-tag.talk{color:var(--brand-2);background:rgba(14,163,113,.12);border:1px solid rgba(14,163,113,.3)}
+
+  /* PUBLICATIONS */
+  .pub-wrap{margin-top:24px}
+  .pub-cat{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);padding-bottom:10px;border-bottom:2px solid rgba(22,163,74,.28)}
+  .pub-cat.second{margin-top:44px}
+  .year-group{display:grid;grid-template-columns:84px 1fr;gap:6px 22px;padding:22px 0;border-top:1px solid var(--line)}
+  .year-group:first-child{border-top:0;padding-top:6px}
+  .year-label{grid-column:1;grid-row:1;font-size:22px;font-weight:900;color:var(--brand);line-height:1.3}
+  .pub-item{grid-column:2;padding:13px 16px;border-radius:12px;border:1px solid transparent;transition:.2s}
+  .pub-item:hover{background:var(--card);border-color:var(--line);box-shadow:0 8px 20px rgba(16,90,50,.05)}
+  .pub-item .p-title{font-weight:700;font-size:15px;line-height:1.45}
+  .pub-item .p-authors{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.55}
+  .pub-item .p-authors u{color:#12261a;font-weight:700;text-decoration-color:var(--brand);text-underline-offset:2px}
+  .cf{color:var(--brand);font-weight:800;font-size:.9em}
+  .pub-item .p-venue{font-size:12.5px;font-weight:700;color:var(--brand-2);margin-top:5px;font-style:italic}
+  .p-vol{font-style:normal;font-weight:600;color:var(--muted);margin-left:6px}
+  .hb{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-3));padding:2px 8px;border-radius:6px;vertical-align:middle;font-style:normal;letter-spacing:.02em;text-decoration:none;transition:.2s}
+  a.hb:hover{filter:brightness(1.08);box-shadow:0 4px 12px rgba(22,163,74,.4);transform:translateY(-1px)}
+  .hb.alt{background:#fff;color:var(--brand);border:1px solid rgba(22,163,74,.45)}
+  a.hb.alt:hover{background:var(--bg-soft);box-shadow:0 4px 12px rgba(22,163,74,.2)}
+
+  /* CV */
+  .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:26px}
+  .cv-col h3{font-size:17px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+  .cv-col h3 .cvic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:linear-gradient(135deg,var(--bg-mint),#fff);border:1px solid var(--line)}
+  .timeline{position:relative;padding-left:22px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:22px}
+  .tl-item::before{content:"";position:absolute;left:-21px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+  .tl-item .yr{font-size:12.5px;font-weight:700;color:var(--brand)}
+  .tl-item .ti{font-weight:700;font-size:15px;margin-top:2px}
+  .tl-item .ds{font-size:13px;color:var(--muted)}
+  .awards{margin-top:6px}
+  .awards li{list-style:none;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px}
+  .awards li .yr{color:var(--brand);font-weight:700;white-space:nowrap}
+
+  /* CONTACT */
+  .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;padding:38px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 40px rgba(16,90,50,.08)}
+  .info-row{display:flex;gap:13px;align-items:center;margin-bottom:16px}
+  .info-row .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,var(--bg-mint),#fff);border:1px solid var(--line);flex-shrink:0}
+  .info-row .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+  .info-row .val{font-weight:600;font-size:14.5px}
+  .links-panel{display:flex;flex-direction:column;justify-content:center;padding:30px;border-radius:16px;background:linear-gradient(135deg,var(--bg-mint),rgba(132,204,22,.14));border:1px solid var(--line)}
+  .links-panel h4{font-size:17px;font-weight:800;margin-bottom:16px}
+  .link-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .link-btns a{padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--brand);transition:.2s}
+  .link-btns a:hover{background:var(--brand);color:#fff;transform:translateY(-2px)}
+
+  footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px;background:var(--bg-mint)}
+
+  @media(max-width:820px){
+    .hero-inner{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}
+    .profile-hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px}
+    #home.active{min-height:0}
+    .home-hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}
+    .home-hero .headshot{justify-self:center}
+    .mascots{justify-content:center;order:3}
+    .home-intro{text-align:left;margin-left:auto;margin-right:auto}
+    .home-id .quick-links{justify-content:center}
+    .quick-links{justify-content:center}
+    .interests{grid-template-columns:1fr}
+    .tcard{grid-template-columns:1fr;gap:10px;padding:26px 0}
+    .tnum{font-size:30px}
+    .tcard h4{font-size:18px}
+    .proj-grid,.contact-box,.cv-grid{grid-template-columns:1fr}
+    .cv-grid{gap:34px}
+    .nav-links{display:none}
+    .burger{display:block}
+    .nav-links.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.98);padding:16px;gap:6px;border-bottom:1px solid var(--line)}
+    .nav-links.open .tab-btn{text-align:left}
+    .year-group{grid-template-columns:1fr;gap:8px}
+    .year-label,.pub-item{grid-column:1}
+    .year-label{font-size:19px}
+    .news{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <div class="logo" data-tab="home"><img class="mascot" src="mascot.png" alt="" aria-hidden="true">Jin-Soo Son</div>
+    <nav class="nav-links" id="menu">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="profile">Profile</button>
+      <button class="tab-btn" data-tab="research">Research</button>
+      <button class="tab-btn" data-tab="publications">Publications</button>
+      <button class="tab-btn" data-tab="news">News</button>
+      <button class="tab-btn" data-tab="contact">Contact</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="menu">☰</button>
+  </div>
+</header>
+
+<!-- PANELS -->
+<div class="panels">
+  <div class="wrap">
+
+    <!-- HOME -->
+    <section class="panel active" id="home">
+      <div class="home-banner">
+        <div class="home-hero">
+          <div class="headshot"><img src="profile.jpg" alt="Jin-Soo Son" onerror="this.remove();this.parentNode.textContent='JS'"></div>
+          <div class="home-id">
+            <h1>Jin-Soo Son, Ph.D.</h1>
+            <div class="role">Research Professor, Advanced Bio-resource Research Center,<br>Kyungpook National University, Daegu, South Korea</div>
+            <p class="home-intro">I study how organisms communicate within ecosystems, with microorganisms at the center of my work. Building on this, I explore and harness their capabilities to tackle environmental and agricultural challenges.</p>
+            <div class="quick-links">
+              <a href="mailto:jinsoo@knu.ac.kr">Email</a>
+              <a href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
+              <a href="https://orcid.org/0000-0003-1034-5144" target="_blank" rel="noopener">ORCID</a>
+            </div>
+          </div>
+          <div class="mascots" aria-hidden="true">
+            <img class="mchar m1" src="green.png" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="home-news">
+        <div class="home-news-head">
+          <h3>News &amp; Updates</h3>
+          <button class="news-more" data-tab="news">View all</button>
+        </div>
+        <div id="home-news-list"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="panel" id="profile">
+      <div class="profile-hero">
+        <div class="headshot"><img src="profile.jpg" alt="Jin-Soo Son" onerror="this.remove();this.parentNode.textContent='JS'"></div>
+        <div>
+          <h1>Jin-Soo Son</h1>
+          <div class="role">Research Professor<br>Advanced Bio-resource Research Center<br>Kyungpook National University</div>
+          <div class="quick-links">
+            <a href="mailto:jinsoo@knu.ac.kr">Email</a>
+            <a href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://orcid.org/0000-0003-1034-5144" target="_blank" rel="noopener">ORCID</a>
+          </div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>Hello, I am Jin-Soo Son, a microbiologist and ecologist. I am currently a Research Professor at the Advanced Bio-resource Research Center, Kyungpook National University.</p>
+        <p>I earned my Ph.D. at Kyungpook National University, studying plant-microbe interactions and bacterial taxonomy. As a postdoctoral fellow at the Korea Research Institute of Bioscience and Biotechnology (KRIBB), I studied how plant-associated microbiomes shape stress responses and communication. In addition, I broadened my perspective from host-microbe interactions toward environmental problems, working on insect-based bio-oxidation of plastics and the valorization of waste streams.</p>
+        <p>I am currently a member of the Microalgae Physiology and Biochemistry Laboratory at the Advanced Bio-resource Research Center, Kyungpook National University, where I continue my research on microbiomes, microalgae, and plants.</p>
+      </div>
+      <div class="panel-head" style="margin-top:48px">
+        <div class="eyebrow">Curriculum Vitae</div>
+        <h2 class="section-title">Education &amp; Experience</h2>
+      </div>
+      <div class="cv-grid">
+        <div class="cv-col">
+          <h3><span class="cvic">🎓</span>Education</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="yr">2022.02</div><div class="ti">Ph.D., School of Life Sciences</div><div class="ds">Kyungpook National University</div></div>
+            <div class="tl-item"><div class="yr">2013.02</div><div class="ti">M.S., School of Life Sciences</div><div class="ds">Kyungpook National University</div></div>
+            <div class="tl-item"><div class="yr">2011.02</div><div class="ti">B.A., Applied Biology and Chemistry</div><div class="ds">Kyungpook National University</div></div>
+          </div>
+          <h3 style="margin-top:22px"><span class="cvic">💼</span>Experience</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="yr">2026.02 – Present</div><div class="ti">Research Professor, Advanced Bio-resource Research Center</div><div class="ds">Kyungpook National University</div></div>
+            <div class="tl-item"><div class="yr">2022.03 – 2026.01</div><div class="ti">Postdoctoral Fellow, Infection Disease Center</div><div class="ds">Korea Research Institute of Bioscience and Biotechnology (KRIBB). Advisor Choong-Min Ryu</div></div>
+            <div class="tl-item"><div class="yr">2013.12 – 2016.06</div><div class="ti">International Cooperation Service Personnel, KOICA</div><div class="ds">Tashkent State Agrarian University, Uzbekistan. Developed hydroponic cultivation for tomato and identified plant pests and diseases</div></div>
+          </div>
+        </div>
+        <div class="cv-col">
+          <h3><span class="cvic">🏆</span>Awards</h3>
+          <ul class="awards">
+            <li><span class="yr">2024</span><span>Excellence Award, Postdoctoral Research Achievement Competition, KRIBB</span></li>
+          </ul>
+          <h3 style="margin-top:22px"><span class="cvic">💰</span>Grants</h3>
+          <ul class="awards">
+            <li><span class="yr">2025.04 – Present</span><span>Sejong Science Fellowship, Ministry of Science and ICT of Korea</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="panel" id="research">
+      <div class="panel-head">
+        <div class="eyebrow">Research</div>
+        <h2 class="section-title">Research Interests</h2>
+      </div>
+      <div class="about-body">
+        <p>I am interested in the social networking systems that plants build through their microbiome and in the ecological functions of these systems. In particular, I aim to understand how plant-microbe and plant-plant interactions enhance plant resistance and resilience, not only to biotic stresses such as pathogens and pests, but also to abiotic stresses such as drought, salinity, and environmental pollutants.</p>
+        <p>I am also interested in using biological resources to address environmental pollution and waste. My main topics include the oxidation and degradation of recalcitrant materials such as plastics using insect and insect gut microbiome-derived enzymes, waste valorization based on insect biorefinery, and microbial technologies for the degradation and remediation of environmental pollutants.</p>
+      </div>
+      <div class="topics">
+        <div class="tcard">
+          <div class="tnum">01</div>
+          <div>
+            <h4>Plant Social Network System</h4>
+            <p>Plants build social networks through their microbiome. I study how plant-microbe and plant-plant interactions are established and how these networks enhance resistance and resilience to biotic and abiotic stresses.</p>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tnum">02</div>
+          <div>
+            <h4>Insect-mediated Plastic Biooxidation and Waste Valorization</h4>
+            <p>I investigate how insect- and insect gut microbiome-derived enzymes oxidize and degrade recalcitrant plastics, and how insect biorefinery can convert waste streams, including residual algal biomass, into valuable resources.</p>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tnum">03</div>
+          <div>
+            <h4>Microalgae-based Water Remediation</h4>
+            <p>I explore microalgae and their associated microbiomes for the removal of pollutants and nutrients from contaminated water, linking remediation with biomass production and carbon reduction.</p>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tnum">04</div>
+          <div>
+            <h4>Novel Species Identification and Bio-resource Discovery</h4>
+            <p>I isolate and characterize novel bacterial species from plant rhizospheres and unique habitats, describing their taxonomy and exploring their functional potential as biological resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="panel" id="news">
+      <div class="panel-head">
+        <div class="eyebrow">Latest Updates</div>
+        <h2 class="section-title">News</h2>
+      </div>
+      <div class="news-list" id="news-list"></div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="panel" id="publications">
+      <div class="panel-head">
+        <div class="eyebrow">Publications</div>
+        <h2 class="section-title">Publications</h2>
+      </div>
+      <div class="pub-wrap">
+      <h3 class="pub-cat">Journals</h3>
+      <div class="year-group">
+        <div class="year-label">2026</div>
+        <div class="pub-item">
+          <div class="p-title">Protective holobiome promotes strawberry tolerance of biotic stresses</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Su Yeon Lee, Mee Kyung Sang, Francesco Spinelli, Choong-Min Ryu</div>
+          <div class="p-venue">Stress Biology<span class="p-vol">6(1), 23</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Digital twins for plant–microbe interactions: Gap finding and filling</div>
+          <div class="p-authors">Seonghan Jang, Seon-Kyu Kim, <u>Jin-Soo Son</u>, Choong-Min Ryu</div>
+          <div class="p-venue">Plant Communications<span class="p-vol">7(5)</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <i>Zophobas atratus</i></div>
+          <div class="p-authors"><u>Jin-Soo Son</u><sup class="cf">&dagger;</sup>, Gyu-Dong Chang<sup class="cf">&dagger;</sup>, Seonghan Jang, Soohyun Lee, Yugyeong Sim, Jeong-Hun Song, Jinyoung Jeong, Choong-Min Ryu</div>
+          <div class="p-venue">Journal of Advanced Research<span class="p-vol">In press</span><a class="hb" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101712&authorId=45000#!/list" target="_blank" rel="noopener">한빛사</a></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Climate change impacts and holobiome-guided microbial strategies for abiotic stress mitigation in strawberry cultivation</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Su Yeon Lee, Mee Kyung Sang, Choong-Min Ryu, Francesco Spinelli</div>
+          <div class="p-venue">Frontiers in Agronomy<span class="p-vol">8, 1828774</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Variation in Culturable Rhizosphere Fungal Communities of <i>Abies koreana</i> in Mt. Jiri, Korea, in Relation to Topographic and Physicochemical Soil Properties</div>
+          <div class="p-authors">Jong Myong Park, Minjeong Kim, Chang-Gi Back, Ji Won Hong, <u>Jin-Soo Son</u>, Ki-Eun Lee, Jin-Won Kim, Hyeon-Ho Myeong, Young-Hyun You</div>
+          <div class="p-venue">Mycobiology<span class="p-vol">54(4), 493-504</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2025</div>
+        <div class="pub-item">
+          <div class="p-title">Induced resistance against <i>Pseudomonas syringae</i> pv. <i>lachrymans</i> in cucumber by spraying cell-free microalgae supernatant</div>
+          <div class="p-authors">Sang-Moo Lee, <u>Jin-Soo Son</u>, Bongsoo Lee, Yong-Keun Chang, Chang-Ki Shim, Choong-Min Ryu</div>
+          <div class="p-venue">The plant pathology journal<span class="p-vol">41(3), 321</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2024</div>
+        <div class="pub-item">
+          <div class="p-title">Is plant acoustic communication fact or fiction?</div>
+          <div class="p-authors"><u>Jin‐Soo Son</u><sup class="cf">&dagger;</sup>, Seonghan Jang<sup class="cf">&dagger;</sup>, Nicolas Mathevon, Choong‐Min Ryu</div>
+          <div class="p-venue">New Phytologist<span class="p-vol">242(5), 1876-1880</span><a class="hb" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=45000#!/list" target="_blank" rel="noopener">한빛사</a></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Receptonics-based real-time monitoring of bacterial volatiles for onsite fire blight diagnosis</div>
+          <div class="p-authors">Kyung Ho Kim, Jai Eun An, Myoungjoo Riu, <u>Jin-Soo Son</u>, Sung Eun Seo, Hongki Kim, Gyeong-Ji Kim, Soohyun Lee, Jin Yoo, Tae Shin Park</div>
+          <div class="p-venue">Sensors and Actuators B: Chemical<span class="p-vol">419, 136337</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Enzymatic oxidation of polyethylene by <i>Galleria mellonella</i> intestinal cytochrome P450s</div>
+          <div class="p-authors"><u>Jin-Soo Son</u><sup class="cf">&dagger;</sup>, Soohyun Lee<sup class="cf">&dagger;</sup>, Sungbo Hwang, Jinyoung Jeong, Seonghan Jang, Jiyoung Gong, Jae Young Choi, Yeon Ho Je, Choong-Min Ryu</div>
+          <div class="p-venue">Journal of hazardous materials<span class="p-vol">480, 136264</span><a class="hb" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=95140&authorId=45000" target="_blank" rel="noopener">한빛사</a><a class="hb alt" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=95140&authorId=45000#!/list" target="_blank" rel="noopener">Interview</a></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Novel weapon-aided plant protection in the underground battlefield</div>
+          <div class="p-authors">Seonghan Jang, <u>Jin-Soo Son</u>, Eric A Schmelz, Choong-Min Ryu</div>
+          <div class="p-venue">Plant signaling &amp; behavior<span class="p-vol">19(1), 2404808</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2023</div>
+        <div class="pub-item">
+          <div class="p-title"><i>Microbacterium elymi</i> sp. nov., Isolated from the Rhizospheric Soil of <i>Elymus tsukushiensis</i>, a Plant Native to the Dokdo Islands, Republic of Korea</div>
+          <div class="p-authors">Ye-Ji Hwang, Soo-Yeong Lee, <u>Jin-Soo Son</u>, Jin-Suk Youn, Woong Lee, Jae-Ho Shin, Mi-Hwa Lee, Sa-Youl Ghim</div>
+          <div class="p-venue">Journal of microbiology and biotechnology<span class="p-vol">33(2), 1-7</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Population dynamics of intestinal <i>Enterococcus</i> modulate <i>Galleria mellonella</i> metamorphosis</div>
+          <div class="p-authors">Hyun Gi Kong, <u>Jin-Soo Son</u>, Joon-Hui Chung, Soohyun Lee, Jun-Seob Kim, Choong-Min Ryu</div>
+          <div class="p-venue">Microbiology Spectrum<span class="p-vol">11(4), e02780-22</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2022</div>
+        <div class="pub-item">
+          <div class="p-title">Aromatic agriculture: volatile compound-based plant disease diagnosis and crop protection</div>
+          <div class="p-authors">Myoungjoo Riu<sup class="cf">&dagger;</sup>, <u>Jin-Soo Son</u><sup class="cf">&dagger;</sup>, Sang-Keun Oh, Choong-Min Ryu</div>
+          <div class="p-venue">Research in Plant Disease<span class="p-vol">28(1), 1-18</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2021</div>
+        <div class="pub-item">
+          <div class="p-title"><i>Adhaeribacter radiodurans</i> sp. nov., isolated from the rhizospheric soil of <i>Elymus tsukushiensis</i>, a plant native to the Dokdo Islands, Republic of Korea</div>
+          <div class="p-authors">Ye-Ji Hwang, <u>Jin-Soo Son</u>, Soo-Yeong Lee, Min-Ji Kim, Jong Myong Park, Jae-Ho Shin, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">71(1), 004612</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title"><i>Serratia rhizosphaerae</i> sp. nov., a novel plant resistance inducer against soft rot disease in tobacco</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Ye-Ji Hwang, Soo-Yeong Lee, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">71(4), 004788</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title"><i>Metabacillus elymi</i> sp. nov., isolated from the Rhizosphere of <i>Elymus tsukushiensis</i>, a plant native to the Dokdo Islands, Republic of Korea</div>
+          <div class="p-authors">Soo-Yeong Lee<sup class="cf">&dagger;</sup>, <u>Jin-Soo Son</u><sup class="cf">&dagger;</sup>, Ye-Ji Hwang, Jae-Ho Shin, Sa-Youl Ghim</div>
+          <div class="p-venue">Antonie van Leeuwenhoek<span class="p-vol">114(10), 1709-1719</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2020</div>
+        <div class="pub-item">
+          <div class="p-title"><i>Microlunatus elymi</i> sp. nov., a novel actinobacterium isolated from rhizospheric soil of the wild plant <i>Elymus tsukushiensis</i></div>
+          <div class="p-authors"><u>Jin-Soo Son</u><sup class="cf">&dagger;</sup>, Soo-Yeong Lee<sup class="cf">&dagger;</sup>, Ye-Ji Hwang, Jae-Ho Shin, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">70(10), 5425-5431</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title"><i>Nocardioides sambongensis</i> sp. nov., isolated from Dokdo Islands soil</div>
+          <div class="p-authors">Ye-Ji Hwang, <u>Jin-Soo Son</u>, Soo-Yeong Lee, Yuxi He, YoungJae Jo, Jae-Ho Shin, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">70(1), 16-22</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2019</div>
+        <div class="pub-item">
+          <div class="p-title"><i>Bacillus salidurans</i> sp. nov., isolated from salt-accumulated pepper rhizospheric soil</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Ye-Ji Hwang, Soo-Yeong Lee, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">69(1), 116-122</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2018</div>
+        <div class="pub-item">
+          <div class="p-title"><i>Paenibacillus elymi</i> sp. nov., isolated from the rhizosphere of <i>Elymus tsukushiensis</i>, a plant native to the Dokdo Islands, Republic of Korea</div>
+          <div class="p-authors">Ye-Ji Hwang, <u>Jin-Soo Son</u>, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">68(8), 2615-2621</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">A strategy for securing unique microbial resources–focusing on Dokdo islands-derived microbial resources</div>
+          <div class="p-authors">Jong Myong Park, Ji Won Hong, <u>Jin-Soo Son</u>, Ye-Ji Hwang, Hyun-Min Cho, Young-Hyun You, Sa-Youl Ghim</div>
+          <div class="p-venue">Israel Journal of Ecology and Evolution<span class="p-vol">64(1-4), 1-15</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Exogenous application of phenylacetic acid promotes root hair growth and induces the systemic resistance of tobacco against bacterial soft-rot pathogen <i>Pectobacterium carotovorum</i> subsp. <i>carotovorum</i></div>
+          <div class="p-authors">Marilyn S Sumayo, <u>Jin-Soo Son</u>, Sa-Youl Ghim</div>
+          <div class="p-venue">Functional Plant Biology<span class="p-vol">45(11), 1119-1127</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2017</div>
+        <div class="pub-item">
+          <div class="p-title">Alleviation of salt stress in pepper (<i>Capsicum annum</i> L.) plants by plant growth-promoting rhizobacteria</div>
+          <div class="p-authors">Mi-Seon Hahm, <u>Jin-Soo Son</u>, Ye-Ji Hwang, Duk-Kee Kwon, Sa-Youl Ghim</div>
+          <div class="p-venue">J Microbiol Biotechnol<span class="p-vol">27(10), 1790-1797</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Comparative study of rhizobacterial communities in pepper greenhouses and examination of the effects of salt accumulation under different cropping systems</div>
+          <div class="p-authors">Mi-Seon Hahm, <u>Jin-Soo Son</u>, Byung-Soo Kim, Sa-Youl Ghim</div>
+          <div class="p-venue">Archives of microbiology<span class="p-vol">199(2), 303-315</span></div>
+        </div>
+      </div>
+      <div class="year-group">
+        <div class="year-label">2014</div>
+        <div class="pub-item">
+          <div class="p-title"><i>Paenibacillus dongdonensis</i> sp. nov., isolated from rhizospheric soil of <i>Elymus tsukushiensis</i></div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Hyun-Uk Kang, Sa-Youl Ghim</div>
+          <div class="p-venue">International Journal of Systematic and Evolutionary Microbiology<span class="p-vol">64(8), 2865-2870</span></div>
+        </div>
+        <div class="pub-item">
+          <div class="p-title">Screening of plant growth-promoting rhizobacteria as elicitor of systemic resistance against gray leaf spot disease in pepper</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Marilyn Sumayo, Ye-Ji Hwang, Byung-Soo Kim, Sa-Youl Ghim</div>
+          <div class="p-venue">Applied soil ecology<span class="p-vol">73, 1-8</span></div>
+        </div>
+      </div>
+      <h3 class="pub-cat second">Book Chapter</h3>
+      <div class="year-group">
+        <div class="year-label">2026</div>
+        <div class="pub-item">
+          <div class="p-title">Chemical Dialogues between Plants and the Rhizosphere Microbiome</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Seonghan Jang, Choong-Min Ryu</div>
+          <div class="p-venue">Plant Microbiomes, CRC Press<span class="p-vol">pp. 46-68</span></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" id="contact">
+      <div class="panel-head">
+        <div class="eyebrow">Get in Touch</div>
+        <h2 class="section-title">Contact &amp; Links</h2>
+        <p class="section-sub">Open to research collaboration, joint projects, and visits.</p>
+      </div>
+      <div class="contact-box">
+        <div>
+          <div class="info-row"><div class="ic">✉️</div><div><div class="lbl">Email</div><div class="val"><a href="mailto:jinsoo@knu.ac.kr">jinsoo@knu.ac.kr</a></div></div></div>
+          <div class="info-row"><div class="ic">🏛️</div><div><div class="lbl">Affiliation</div><div class="val">Advanced Bio-resource Research Center, Kyungpook National University</div></div></div>
+          <div class="info-row"><div class="ic">📍</div><div><div class="lbl">Address</div><div class="val">R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566, South Korea</div></div></div>
+        </div>
+        <div class="links-panel">
+          <h4>Links</h4>
+          <div class="link-btns">
+            <a href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://orcid.org/0000-0003-1034-5144" target="_blank" rel="noopener">ORCID</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Jin-Soo Son. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // ===== News data (single source of truth) =====
+  // Add newest items at the top. Each item: date "YYYY.MM", title, and optional img "file.jpg".
+  // Home shows only the latest 5 titles automatically; the full list appears in the News tab.
+  // Newest first. Fields: date "YYYY.MM.DD", paper (title, may include <i>species</i>),
+  // note (venue/status, optional), link (URL, optional), img (thumbnail file, optional).
+  // tag options: "Published", "Accepted", "Appointment", "Award", "Talk"
+  const newsData = [
+    { date: "2026.08.05", tag: "Published", paper: "“Chemical Dialogues between Plants and the Rhizosphere Microbiome”", note: "Book chapter", link: "", img: "" },
+    { date: "2026.07.04", tag: "Accepted", paper: "“Variation in Culturable Rhizosphere Fungal Communities of <i>Abies koreana</i> in Mt. Jiri, Korea, in Relation to Topographic and Physicochemical Soil Properties”", note: "Mycobiology", link: "https://www.tandfonline.com/doi/abs/10.1080/12298093.2026.2706307", img: "" },
+    { date: "2026.06.19", tag: "Published", paper: "“Climate change impacts and holobiome-guided microbial strategies for abiotic stress mitigation in strawberry cultivation”", note: "Frontiers in Agronomy", link: "https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2026.1828774/full", img: "" },
+    { date: "2026.05.11", tag: "Published", paper: "“Digital twins for plant–microbe interactions: Gap finding and filling”", note: "Plant Communications", link: "https://www.cell.com/plant-communications/fulltext/S2590-3462(26)00179-3", img: "" },
+    { date: "2026.05.11", tag: "Accepted", paper: "“Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <i>Zophobas atratus</i>”", note: "Journal of Advanced Research", link: "https://www.sciencedirect.com/science/article/pii/S2090123226004194", img: "" },
+    { date: "2026.03.24", tag: "Published", paper: "“Protective holobiome promotes strawberry tolerance of biotic stresses”", note: "Stress Biology", link: "https://link.springer.com/article/10.1007/s44154-026-00294-5", img: "" },
+    { date: "2026.02.01", tag: "Appointment", paper: "Jin-Soo Son joined the Advanced Bio-resource Research Center, Kyungpook National University as a Research Professor", note: "", link: "", img: "" }
+  ];
+  function renderNews(){
+    const sorted=[...newsData].sort((a,b)=>b.date.localeCompare(a.date));
+    const full=sorted.map(n=>{
+      const thumb=n.img?`<img class="n-thumb" src="${n.img}" alt="">`:"";
+      const p=n.link?`<a href="${n.link}" target="_blank" rel="noopener">${n.paper}</a>`:n.paper;
+      const tag=n.tag?`<span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>`:"";
+      const venue=n.note?`<div class="n-venue">${n.note}</div>`:"";
+      return `<div class="news"><div class="date">${n.date}</div><div><div class="n-title">${tag}${p}</div>${venue}${thumb}</div></div>`;
+    }).join("");
+    const fl=document.getElementById("news-list"); if(fl) fl.innerHTML=full;
+    const home=sorted.slice(0,5).map(n=>{
+      const tag=n.tag?`<span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>`:"";
+      return `<a class="home-news-item" data-tab="news">${tag}<span>${n.paper}</span></a>`;
+    }).join("");
+    const hl=document.getElementById("home-news-list"); if(hl) hl.innerHTML=home;
+  }
+  renderNews();
+
+  // ===== Tab navigation (delegated so dynamic items work too) =====
+  const panels=document.querySelectorAll(".panel");
+  const menu=document.getElementById("menu");
+  function show(id){
+    panels.forEach(p=>p.classList.toggle("active",p.id===id));
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+    menu.classList.remove("open");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.addEventListener("click",e=>{
+    const t=e.target.closest("[data-tab]");
+    if(t){ show(t.dataset.tab); }
+  });
+  const burger=document.getElementById("burger");
+  burger.addEventListener("click",()=>menu.classList.toggle("open"));
+</script>
+</body>
+</html>
