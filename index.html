@@ -138,6 +138,9 @@
   .n-tag.appointment{color:#b45309;background:rgba(245,158,11,.16)}
   .n-tag.award{color:#b45309;background:rgba(245,158,11,.16)}
   .n-tag.talk{color:var(--brand-2);background:rgba(14,163,113,.12);border:1px solid rgba(14,163,113,.3)}
+  .n-tag.cover{color:#fff;background:linear-gradient(135deg,#f59e0b,#d97706)}
+  .n-tag.in-press{color:#fff;background:linear-gradient(135deg,#f59e0b,#d97706)}
+  .n-tag.in-preparation{color:#6b7280;background:rgba(107,114,128,.14);border:1px solid rgba(107,114,128,.3)}
 
   /* PUBLICATIONS */
   .pub-wrap{margin-top:24px}
@@ -160,6 +163,8 @@
   a.hb.alt:hover{background:var(--bg-soft);box-shadow:0 4px 12px rgba(22,163,74,.2)}
   .hb.news{background:#fff;color:#1d4ed8;border:1px solid rgba(29,78,216,.4)}
   a.hb.news:hover{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.3)}
+  .hb.cover{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:1px solid rgba(180,83,9,.5)}
+  a.hb.cover:hover{filter:brightness(1.08);box-shadow:0 4px 12px rgba(217,119,6,.45)}
   .hb.video{background:#fff;color:#b91c1c;border:1px solid rgba(185,28,28,.4)}
   a.hb.video:hover{background:#b91c1c;color:#fff;box-shadow:0 4px 12px rgba(185,28,28,.3)}
 
@@ -382,6 +387,11 @@
       <div class="year-group">
         <div class="year-label">2026</div>
         <div class="pub-item">
+          <div class="p-title">Plant social networking system</div>
+          <div class="p-authors"><u>Jin-Soo Son</u>, Rouhallah Sharifi, Choong-Min Ryu</div>
+          <div class="p-venue">Trends in Plant Science<span class="p-vol">In press</span><a class="hb cover" href="https://doi.org/10.1016/j.tplants.2026.10.001" title="Selected as the cover article" target="_blank" rel="noopener">Cover</a><a class="hb" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=104062&authorId=45000#!/list" target="_blank" rel="noopener">한빛사</a></div>
+        </div>
+        <div class="pub-item">
           <div class="p-title">Protective holobiome promotes strawberry tolerance of biotic stresses</div>
           <div class="p-authors"><u>Jin-Soo Son</u>, Su Yeon Lee, Mee Kyung Sang, Francesco Spinelli, Choong-Min Ryu</div>
           <div class="p-venue">Stress Biology<span class="p-vol">6(1), 23</span></div>
@@ -551,6 +561,15 @@
           <div class="p-venue">Plant Microbiomes, CRC Press<span class="p-vol">pp. 46-68</span></div>
         </div>
       </div>
+      <h3 class="pub-cat second">In Preparation</h3>
+      <div class="year-group">
+        <div class="year-label">2027</div>
+        <div class="pub-item">
+          <div class="p-title">Loss of ectomycorrhizal partners accompanies dieback of the endangered Korean fir</div>
+          <div class="p-authors"><u>Jin-Soo Son</u> et al.</div>
+          <div class="p-venue">Manuscript in preparation</div>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -594,11 +613,12 @@
   // note (venue/status, optional), link (URL, optional), img (thumbnail file, optional).
   // tag options: "Published", "Accepted", "Appointment", "Award", "Talk"
   const newsData = [
+    { date: "2026.11.01", tag: "In press", paper: "“Plant social networking system” was selected as the cover article", note: "Trends in Plant Science", link: "https://doi.org/10.1016/j.tplants.2026.10.001", img: "" },
     { date: "2026.08.05", tag: "Published", paper: "“Chemical Dialogues between Plants and the Rhizosphere Microbiome”", note: "Book chapter", link: "", img: "" },
-    { date: "2026.07.04", tag: "Accepted", paper: "“Variation in Culturable Rhizosphere Fungal Communities of <i>Abies koreana</i> in Mt. Jiri, Korea, in Relation to Topographic and Physicochemical Soil Properties”", note: "Mycobiology", link: "https://www.tandfonline.com/doi/abs/10.1080/12298093.2026.2706307", img: "" },
+    { date: "2026.07.04", tag: "Published", paper: "“Variation in Culturable Rhizosphere Fungal Communities of <i>Abies koreana</i> in Mt. Jiri, Korea, in Relation to Topographic and Physicochemical Soil Properties”", note: "Mycobiology 54(4), 493-504", link: "https://www.tandfonline.com/doi/abs/10.1080/12298093.2026.2706307", img: "" },
     { date: "2026.06.19", tag: "Published", paper: "“Climate change impacts and holobiome-guided microbial strategies for abiotic stress mitigation in strawberry cultivation”", note: "Frontiers in Agronomy", link: "https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2026.1828774/full", img: "" },
     { date: "2026.05.11", tag: "Published", paper: "“Digital twins for plant–microbe interactions: Gap finding and filling”", note: "Plant Communications", link: "https://www.cell.com/plant-communications/fulltext/S2590-3462(26)00179-3", img: "" },
-    { date: "2026.05.11", tag: "Accepted", paper: "“Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <i>Zophobas atratus</i>”", note: "Journal of Advanced Research", link: "https://www.sciencedirect.com/science/article/pii/S2090123226004194", img: "" },
+    { date: "2026.05.11", tag: "In press", paper: "“Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <i>Zophobas atratus</i>”", note: "Journal of Advanced Research", link: "https://www.sciencedirect.com/science/article/pii/S2090123226004194", img: "" },
     { date: "2026.03.24", tag: "Published", paper: "“Protective holobiome promotes strawberry tolerance of biotic stresses”", note: "Stress Biology", link: "https://link.springer.com/article/10.1007/s44154-026-00294-5", img: "" },
     { date: "2026.02.01", tag: "Appointment", paper: "Jin-Soo Son joined the Advanced Bio-resource Research Center, Kyungpook National University as a Research Professor", note: "", link: "", img: "" }
   ];
@@ -607,7 +627,7 @@
     const full=sorted.map(n=>{
       const thumb=n.img?`<img class="n-thumb" src="${n.img}" alt="">`:"";
       const p=n.link?`<a href="${n.link}" target="_blank" rel="noopener">${n.paper}</a>`:n.paper;
-      const tag=n.tag?`<span class="n-tag ${n.tag.toLowerCase()}">${n.tag}</span>`:"";
+      const tag=n.tag?`<span class="n-tag ${n.tag.toLowerCase().replace(/\s+/g,"-")}">${n.tag}</span>`:"";
       const venue=n.note?`<div class="n-venue">${n.note}</div>`:"";
       return `<div class="news"><div class="date">${n.date}</div><div><div class="n-title">${tag}${p}</div>${venue}${thumb}</div></div>`;
     }).join("");
