@@ -1,0 +1,63 @@
+Jin-Soo Son 개인 홈페이지 — 업로드 안내
+=========================================
+
+[1] 파일 목록 (12개)
+
+  index.html            사이트 본문 전체 (HTML + CSS + JS 한 파일)
+  mascot.png            상단바 로고, 파비콘
+  profile.jpg           프로필 사진
+  char_research.png     Research 탭 캐릭터
+  char_pub.png          Publications 탭 캐릭터
+  char_news.png         News 탭 캐릭터
+  char_contact.png      Contact 탭 캐릭터
+  char_team.png         Contact 본문 캐릭터 네 마리
+  fig_sns.jpg           Research 1 - Plant Social Network System
+  fig_plastic.png       Research 2 - Plastic Bio-oxidation
+  fig_microbiome.png    Research 3 - Microbiome Research
+  fig_sem.jpg           Research 4 - Novel Species Identification
+
+
+[2] 올리는 방법
+
+  1. 이 zip 압축을 풉니다
+  2. https://github.com/jinsooson/jinsooson.github.io 접속
+  3. Add file > Upload files
+  4. 12개 파일을 전부 끌어다 놓습니다 (폴더째 말고 파일들만)
+  5. 아래 Commit changes 클릭
+  6. 1~2분 뒤 https://jinsooson.github.io 에서 확인
+
+  * 같은 이름의 기존 파일은 자동으로 덮어쓰기 됩니다
+  * 반드시 저장소 맨 위(루트)에 index.html 과 이미지들이 같이 있어야 합니다
+  * 바뀐 게 안 보이면 Cmd+Shift+R (윈도우는 Ctrl+F5) 로 강력 새로고침
+
+
+[3] 저장소에 남아 있어도 되는 옛 파일
+
+  green.png, cactus.png, pink.png, logo.png, holo.gif,
+  d_green.jpg, d_cactus.jpg, d_flower.jpg 등은 더 이상 쓰지 않습니다.
+  지워도 되고 그냥 둬도 사이트에는 영향이 없습니다.
+
+
+[4] 나중에 직접 고칠 때
+
+  새 논문 추가
+    index.html 에서 <div class="pub-item"> 을 찾아 같은 모양으로 한 덩어리 복사
+
+  새 소식 추가
+    index.html 맨 아래 <script> 안의 NEWS 배열 맨 앞에 한 줄 추가
+    { date: "2027.01.01", tag: "Published", paper: "제목", note: "저널명", link: "URL", img: "" },
+
+  연락처, 소속 변경
+    index.html 에서 해당 문구를 찾아 그대로 수정
+
+
+[5] 기술 사항
+
+  외부에서 불러오는 파일이 하나도 없습니다.
+  글꼴은 각 기기의 기본 글꼴을 씁니다.
+  (맥 San Francisco / 윈도우 Segoe UI / 안드로이드 Roboto)
+  인터넷이 느리거나 특정 서비스가 막힌 환경에서도 그대로 보입니다.
+
+  전체 용량 약 2 MB
+  화면 크기별 대응: 1060px / 820px / 700px / 560px
+  동작 줄이기 설정을 켠 사용자에게는 애니메이션이 멈춥니다
