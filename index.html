@@ -25,7 +25,7 @@
     --ink:#0b2a1c;
     --glow:0 18px 44px rgba(22,163,74,.18);
     --neon-glow:0 0 18px rgba(163,230,53,.55);
-    --max:1200px;
+    --max:1440px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -37,7 +37,7 @@
     min-height:100vh;
   }
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(24px,3vw,48px)}
   .eyebrow{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:900;margin-bottom:12px;
            display:inline-block;color:transparent;
            background:linear-gradient(95deg,#15803d 0%,#22c55e 38%,#6d28d9 82%,#7c3aed 100%);
@@ -52,7 +52,27 @@
   .neon{font-style:normal;font-weight:900;color:transparent;
         background:linear-gradient(95deg,#15803d 0%,#22c55e 34%,#6d28d9 78%,#7c3aed 100%);
         -webkit-background-clip:text;background-clip:text}
-  .section-sub{color:var(--muted);margin-top:10px;max-width:620px}
+  .section-sub{color:var(--muted);margin-top:10px;max-width:760px}
+  /* ── 본문 조판 통일 ──
+     글자 크기, 줄간격, 자간을 모든 문단에서 같은 값으로 묶는다 */
+  .home-intro,.about-body p,.tcard p,.profile-hero .tagline,.t-split p,.section-sub{
+    font-size:16.5px;
+    line-height:1.85;
+    letter-spacing:-.004em;
+    text-align:justify;
+    text-align-last:left;
+    text-justify:auto;
+    -webkit-hyphens:none;hyphens:none;
+    word-break:normal;overflow-wrap:break-word;
+    font-kerning:normal;
+    font-variant-ligatures:common-ligatures;
+  }
+  .home-intro{font-size:17.5px}   /* 첫 화면 소개글만 한 단계 크게 */
+  /* 한 줄이 너무 짧으면 낱말 간격이 벌어지므로 좁은 화면에선 왼쪽 정렬 */
+  @media(max-width:700px){
+    .home-intro,.about-body p,.tcard p,.profile-hero .tagline,.t-split p,.section-sub{
+      text-align:left}
+  }
 
   /* NAV / TABS */
   header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,28,18,.97);border-bottom:2px solid rgba(163,230,53,.38);color:#eafff1}
@@ -116,7 +136,7 @@
   /* HOME */
   #home.active{min-height:calc(100vh - 156px);display:flex;flex-direction:column;justify-content:center}
   .home-banner{position:relative;overflow:hidden;color:#eafff1;
-               margin:-56px calc(50% - 50vw) 50px;padding:70px 24px 74px;
+               margin:-56px calc(50% - 50vw) 50px;padding:70px clamp(24px,3vw,48px) 74px;
                background:
                  /* 1. 로고 뒤에서 퍼지는 라임 빛 (브랜드 광원) */
                  radial-gradient(620px 620px at 78% 48%, rgba(163,230,53,.17), transparent 66%),
@@ -131,7 +151,7 @@
   .home-banner .neon{background-image:linear-gradient(95deg,#c6f24d 0%,#6ee7a0 40%,#d8b4fe 100%);
                      -webkit-background-clip:text;background-clip:text}
   /* holobiome 로고 조립 애니메이션 */
-  .holostage{position:relative;width:100%;max-width:378px;aspect-ratio:1;justify-self:end;
+  .holostage{position:relative;width:100%;max-width:400px;aspect-ratio:1;justify-self:end;
              display:grid;place-items:center;pointer-events:none}
   .holo{position:relative;z-index:3;width:87.3%;aspect-ratio:1;border-radius:50%;background:#fff;
         overflow:hidden;
@@ -172,8 +192,8 @@
     .holostage{grid-column:1 / -1;justify-self:center;max-width:300px}
   }
 
-  .home-hero{display:grid;grid-template-columns:190px minmax(0,1fr) 380px;gap:28px;align-items:center;width:100%}
-  .home-hero .headshot{width:190px;height:190px;border-radius:50%;
+  .home-hero{display:grid;grid-template-columns:210px minmax(0,1fr) 400px;gap:clamp(28px,3.5vw,56px);align-items:center;width:100%}
+  .home-hero .headshot{width:210px;height:210px;border-radius:50%;
                        box-shadow:0 0 0 7px rgba(255,255,255,.10),0 22px 50px rgba(0,0,0,.40)}
 
   .mascots{display:flex;align-items:flex-end;gap:4px}
@@ -184,7 +204,7 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .home-id h1{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.08;color:#fff}
   .home-id .role{color:#cdf05f;font-weight:700;margin-top:14px;font-size:17px;line-height:1.75}
-  .home-intro{color:#eaf6ee;font-size:17px;line-height:1.85;margin:22px 0 0;text-align:left;max-width:none}
+  .home-intro{color:#eaf6ee;margin:22px 0 0;max-width:none}
   .home-id .quick-links{margin-top:26px}
   /* KNU RED (C10 M100 Y100 K0, PANTONE DS87-1C) = #e60000
      어두운 배너 위에서는 명도만 살짝 올려 가독성 확보 */
@@ -209,8 +229,8 @@
   .btn-cta:hover{transform:translateY(-2px);box-shadow:var(--glow),0 0 20px rgba(163,230,53,.45)}
 
   /* ABOUT */
-  .about-body{margin-top:30px;font-size:16px;color:#2c4034}
-  .about-body p{margin-bottom:16px}
+  .about-body{margin-top:30px;color:#2c4034}
+  .about-body p{margin-bottom:17px}
   .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
   .icard{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 22px rgba(16,90,50,.05);transition:.3s}
   .icard:hover{transform:translateY(-5px);border-color:rgba(22,163,74,.35)}
@@ -230,7 +250,7 @@
             line-height:1.35;letter-spacing:-.01em;padding-bottom:12px}
   .tcard h4::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
                    background:linear-gradient(95deg,#22c55e 0%,#6d28d9 55%,rgba(124,58,237,0) 100%)}
-  .tcard p{font-size:15.5px;color:#2c4034;line-height:1.85;margin-bottom:14px}
+  .tcard p{color:#2c4034;margin-bottom:15px}
   .tcard p:last-child{margin-bottom:0}
   .tcard .t-fig{display:block;width:100%;max-width:560px;border-radius:14px;border:1px solid var(--line);margin-top:6px}
   .t-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:30px;align-items:start;margin-top:14px}
@@ -385,7 +405,7 @@
     .holostage{justify-self:center;max-width:min(240px,66vw);order:3}
     .home-banner{padding:44px 20px 50px;margin-bottom:38px}
     .mascots{justify-content:center;order:3}
-    .home-intro{text-align:left;margin-left:auto;margin-right:auto}
+    .home-intro{margin-left:auto;margin-right:auto}
     .home-id .quick-links{justify-content:center}
     .quick-links{justify-content:center}
     .interests{grid-template-columns:1fr}
@@ -393,7 +413,7 @@
     .tcard{grid-template-columns:14px 1fr;gap:12px;padding:22px 18px 24px;margin-top:18px}
     .tnum{width:12px;height:12px;margin-top:9px}
     .tcard h4{font-size:18px;gap:0;padding-bottom:10px}
-    .tcard p{font-size:15px;line-height:1.8}
+    .tcard p{font-size:15.5px}
     .proj-grid,.contact-box,.cv-grid{grid-template-columns:1fr}
     .cv-grid{gap:34px}
     .nav-links{display:none}
@@ -416,7 +436,7 @@
     .home-id{grid-row:2}
     .home-id h1{font-size:30px}
     .home-id .role{font-size:15px;margin-top:10px}
-    .home-intro{font-size:15.5px;margin-top:16px}
+    .home-intro{font-size:16px;margin-top:16px}
     .home-id .quick-links{margin-top:18px}
     .home-id .quick-links a{font-size:13.5px;padding:9px 15px}
     .home-banner{padding:34px 18px 40px;margin-bottom:32px}
@@ -501,9 +521,9 @@
         </div>
       </div>
       <div class="about-body">
-        <p>Hello, I am Jin-Soo Son, a microbiologist and ecologist. I am currently a Research Professor at the Advanced Bio-resource Research Center, Kyungpook National University.</p>
-        <p>I earned my Ph.D. at Kyungpook National University, studying plant-microbe interactions and bacterial taxonomy. As a postdoctoral fellow at the Korea Research Institute of Bioscience and Biotechnology (KRIBB), I studied how plant-associated microbiomes shape stress responses and communication. In addition, I broadened my perspective from host-microbe interactions toward environmental problems, working on insect-based bio-oxidation of plastics and the valorization of waste streams.</p>
-        <p>I am currently a member of the Microalgae Physiology and Biochemistry Laboratory at the Advanced Bio-resource Research Center, Kyungpook National University, where I continue my research on microbiomes, microalgae, and plants.</p>
+        <p>Hello, I am Jin‑Soo Son, a microbiologist and ecologist. I am currently a Research Professor at the Advanced Bio‑resource Research Center, Kyungpook National University.</p>
+        <p>I earned my Ph.D. at Kyungpook National University, studying plant‑microbe interactions and bacterial taxonomy. As a postdoctoral fellow at the Korea Research Institute of Bioscience and Biotechnology (KRIBB), I studied how plant‑associated microbiomes shape stress responses and communication. In addition, I broadened my perspective from host‑microbe interactions toward environmental problems, working on insect‑based bio‑oxidation of plastics and the valorization of waste streams.</p>
+        <p>I am currently a member of the Microalgae Physiology and Biochemistry Laboratory at the Advanced Bio‑resource Research Center, Kyungpook National University, where I continue my research on microbiomes, microalgae, and plants.</p>
       </div>
       <div class="panel-head head-char" style="margin-top:48px">
         <div>
@@ -550,8 +570,8 @@
         <img class="head-mascot" src="char_research.png" alt="">
       </div>
       <div class="about-body">
-        <p>I am interested in the social networking systems that plants build through their microbiome and in the ecological functions of these systems. In particular, I aim to understand how plant-microbe and plant-plant interactions enhance plant resistance and resilience, not only to biotic stresses such as pathogens and pests, but also to abiotic stresses such as drought, salinity, and environmental pollutants.</p>
-        <p>I am also interested in using biological resources to address environmental pollution and waste. My main topics include the oxidation and degradation of recalcitrant materials such as plastics using insect and insect gut microbiome-derived enzymes, waste valorization based on insect biorefinery, and microbial technologies for the degradation and remediation of environmental pollutants.</p>
+        <p>I am interested in the social networking systems that plants build through their microbiome and in the ecological functions of these systems. In particular, I aim to understand how plant‑microbe and plant‑plant interactions enhance plant resistance and resilience, not only to biotic stresses such as pathogens and pests, but also to abiotic stresses such as drought, salinity, and environmental pollutants.</p>
+        <p>I am also interested in using biological resources to address environmental pollution and waste. My main topics include the oxidation and degradation of recalcitrant materials such as plastics using insect and insect gut microbiome‑derived enzymes, waste valorization based on insect biorefinery, and microbial technologies for the degradation and remediation of environmental pollutants.</p>
       </div>
       <div class="topics">
         <div class="tcard">
@@ -568,8 +588,8 @@
               </div>
             </div>
             <div>
-              <p>Under stress, plants adjust their root exudates to recruit beneficial microorganisms, a reaction known as the cry-for-help response. The recruited microbes strengthen the plant&rsquo;s defenses through induced systemic resistance (ISR) and, by way of changes in volatile compounds and root exudates, may also prepare neighboring plants for stress. The concept that links these shifts in the microbial community to information transfer between plants is the <b>plant social networking system (pSNS)</b>.</p>
-              <p>We are interested in these plant&ndash;microbiome interactions and in the plant-to-plant communication they mediate. In particular, we ask which chemical signals a stressed plant uses to recruit microorganisms, how the recruited microbes regulate the production and transmission of plant signals, and what changes those signals induce in the defense responses and microbial communities of neighboring plants.</p>
+              <p>Under stress, plants adjust their root exudates to recruit beneficial microorganisms, a reaction known as the cry‑for‑help response. The recruited microbes strengthen the plant&rsquo;s defenses through induced systemic resistance (ISR) and, by way of changes in volatile compounds and root exudates, may also prepare neighboring plants for stress. The concept that links these shifts in the microbial community to information transfer between plants is the <b>plant social networking system (pSNS)</b>.</p>
+              <p>We are interested in these plant&ndash;microbiome interactions and in the plant‑to‑plant communication they mediate. In particular, we ask which chemical signals a stressed plant uses to recruit microorganisms, how the recruited microbes regulate the production and transmission of plant signals, and what changes those signals induce in the defense responses and microbial communities of neighboring plants.</p>
               <p>Our ultimate aim is to decode the chemical language that plants and microbes use in ecosystems, to understand how the defense of one plant extends into the stress response of its neighbors, and to apply this knowledge to improving crop health and environmental resilience.</p>
             </div>
           </div>
@@ -591,7 +611,7 @@
             </div>
             <div>
               <p>Plastics are used briefly and discarded, yet they remain in the environment for decades. Polyethylene, polystyrene, and polypropylene are especially resistant to biodegradation, since their stable carbon backbones leave no site for enzymes to act on. Oxidation is therefore essential to their breakdown. Environmental oxidation by ultraviolet radiation is generally slow, but enzymes derived from certain organisms can oxidize plastics within 24 hours.</p>
-              <p>These enzymes are our interest. Insect guts in particular are a rich repository of them, and one that remains insufficiently explored. We identify candidate genes by transcriptomic analysis and whole-genome sequencing, and validate their function through molecular cloning and heterologous expression.</p>
+              <p>These enzymes are our interest. Insect guts in particular are a rich repository of them, and one that remains insufficiently explored. We identify candidate genes by transcriptomic analysis and whole‑genome sequencing, and validate their function through molecular cloning and heterologous expression.</p>
               <p>We have recently extended this work beyond plastics to other recalcitrant organic pollutants, focusing on the persistent compounds found in pharmaceuticals and personal care products (PPCPs).</p>
             </div>
           </div>
@@ -610,7 +630,7 @@
               <div>
                 <p>In nature, microorganisms form complex ecological relationships through metabolic exchange, cooperation, and competition. These interactions shape the functions of microbial communities and influence a wide range of biological processes, from host physiology to ecosystem nutrient cycling.</p>
                 <p>Our research spans microbial ecology and environmental biotechnology, exploring the diverse roles of microbiomes across biological and environmental systems. From a holobiome perspective, we investigate the roles of microorganisms in insect growth and metamorphosis, plant growth promotion, and the conservation and recovery of endangered species. We also explore the use of microbial communities, including oxygenic photogranules (OPGs), to address environmental challenges such as wastewater treatment and waste degradation.</p>
-                <p>We integrate microbiome profiling with multi-omics approaches, including genomics, transcriptomics, and metabolomics, to identify key microorganisms and characterize their functions. We further construct synthetic microbial communities (SynComs) to elucidate the mechanisms underlying microbial interactions and metabolic exchange. Ultimately, we aim to translate this knowledge into the rational design of microbial communities with specific functional capabilities.</p>
+                <p>We integrate microbiome profiling with multi‑omics approaches, including genomics, transcriptomics, and metabolomics, to identify key microorganisms and characterize their functions. We further construct synthetic microbial communities (SynComs) to elucidate the mechanisms underlying microbial interactions and metabolic exchange. Ultimately, we aim to translate this knowledge into the rational design of microbial communities with specific functional capabilities.</p>
               </div>
             </div>
           </div>
@@ -631,8 +651,8 @@
               </div>
               <div>
                 <p>We still do not know how many microbial species exist on Earth. The microorganisms discovered and characterized to date represent only a small fraction of the microbial diversity found in nature. Throughout their evolutionary history, microorganisms have developed diverse metabolic capabilities and survival strategies to adapt to a wide range of environments. This largely unexplored diversity may harbor a wealth of undiscovered genetic resources and biological functions.</p>
-                <p>We isolate microorganisms from diverse environments and identify their closest relatives through phylogenetic analysis of 16S rRNA gene sequences. We establish their taxonomic novelty by integrating comparative analyses of morphological, physiological, and biochemical characteristics with whole-genome-based phylogenomic analyses and genomic similarity assessments. We publish formal descriptions of novel species in the <i>International Journal of Systematic and Evolutionary Microbiology</i> (IJSEM).</p>
-                <p>Beyond taxonomic characterization, we explore whole-genome sequences to identify genes encoding novel enzymes and previously uncharacterized metabolic pathways. Through these efforts, we aim to deepen our understanding of microbial diversity and evolution while uncovering genetic resources with potential applications in agriculture, environmental management, and biotechnology.</p>
+                <p>We isolate microorganisms from diverse environments and identify their closest relatives through phylogenetic analysis of 16S rRNA gene sequences. We establish their taxonomic novelty by integrating comparative analyses of morphological, physiological, and biochemical characteristics with whole‑genome‑based phylogenomic analyses and genomic similarity assessments. We publish formal descriptions of novel species in the <i>International Journal of Systematic and Evolutionary Microbiology</i> (IJSEM).</p>
+                <p>Beyond taxonomic characterization, we explore whole‑genome sequences to identify genes encoding novel enzymes and previously uncharacterized metabolic pathways. Through these efforts, we aim to deepen our understanding of microbial diversity and evolution while uncovering genetic resources with potential applications in agriculture, environmental management, and biotechnology.</p>
               </div>
             </div>
           </div>
