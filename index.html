@@ -18,34 +18,55 @@
     --brand-2:#0ea371;
     --brand-3:#65b741;
     --leaf:#84cc16;
+    --neon:#a3e635;
+    --neon-soft:rgba(163,230,53,.55);
+    --ink:#0b2a1c;
     --glow:0 18px 44px rgba(22,163,74,.18);
+    --neon-glow:0 0 18px rgba(163,230,53,.55);
     --max:1200px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Apple SD Gothic Neo",Roboto,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+                "Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
     background:var(--bg);color:var(--text);line-height:1.7;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     min-height:100vh;
   }
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:12px}
+  .eyebrow{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:900;margin-bottom:12px;
+           display:inline-block;color:transparent;
+           background:linear-gradient(95deg,#15803d 0%,#22c55e 38%,#6d28d9 82%,#7c3aed 100%);
+           -webkit-background-clip:text;background-clip:text}
   h2.section-title{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .head-char{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .head-char .section-title{font-size:clamp(26px,4vw,40px)}
+  .head-mascot{width:min(112px,20vw);height:auto;flex:none;align-self:flex-end;margin-bottom:-2px;
+               filter:drop-shadow(0 5px 11px rgba(16,90,50,.16))}
+  @media(max-width:700px){.head-mascot{width:84px}}
+  /* 그라데이션 강조 단어 */
+  .neon{font-style:normal;font-weight:900;color:transparent;
+        background:linear-gradient(95deg,#15803d 0%,#22c55e 34%,#6d28d9 78%,#7c3aed 100%);
+        -webkit-background-clip:text;background-clip:text}
   .section-sub{color:var(--muted);margin-top:10px;max-width:620px}
 
   /* NAV / TABS */
-  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px;cursor:pointer}
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,28,18,.97);border-bottom:2px solid rgba(163,230,53,.38);color:#eafff1}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+  .logo{display:flex;align-items:center;line-height:1;gap:11px;flex:none;white-space:nowrap;font-weight:800;letter-spacing:-.01em;font-size:21px;cursor:pointer;color:#f2fff7}
   .logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--leaf));box-shadow:0 0 16px rgba(101,183,65,.6)}
-  .logo .mascot{height:34px;width:auto;display:block;filter:drop-shadow(0 2px 4px rgba(16,90,50,.25))}
-  .nav-links{display:flex;gap:6px;align-items:center}
-  .tab-btn{color:var(--muted);font-size:14px;font-weight:600;transition:.2s;background:none;border:0;cursor:pointer;padding:9px 15px;border-radius:999px;font-family:inherit}
-  .tab-btn:hover{color:var(--brand);background:var(--bg-soft)}
-  .tab-btn.active{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-3))}
-  .burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+  .logo .mascot{height:40px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+  .nav-links{display:flex;gap:4px;align-items:stretch;flex-wrap:nowrap;align-self:stretch}
+  .tab-btn{position:relative;display:inline-flex;align-items:center;line-height:1;
+           color:#cfe9d8;font-size:18.5px;font-weight:700;letter-spacing:-.005em;transition:.2s;
+           background:none;border:0;cursor:pointer;padding:0 17px;border-radius:8px;font-family:inherit}
+  .tab-btn:hover{color:#fff;background:rgba(163,230,53,.12)}
+  .tab-btn.active{color:#fff;background:none}
+  .tab-btn.active::after{content:"";position:absolute;left:15px;right:15px;bottom:16px;height:3px;
+                         border-radius:2px;background:var(--neon);box-shadow:0 0 10px rgba(163,230,53,.9)}
+  .burger{display:none;background:none;border:0;color:#eafff1;font-size:24px;cursor:pointer}
 
   /* HERO banner (persistent) */
   .hero{position:relative;padding:70px 0 60px;overflow:hidden;background:linear-gradient(180deg,var(--bg-mint),var(--bg));border-bottom:1px solid var(--line)}
@@ -64,10 +85,21 @@
   .panel{display:none;animation:fade .5s ease}
   .panel.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .panel-head{margin-bottom:8px}
+  .panel-head{position:relative;margin-bottom:12px;padding:16px 20px 18px;border-radius:16px 16px 0 0;
+              background:linear-gradient(100deg,rgba(22,163,74,.18) 0%,rgba(132,204,22,.14) 32%,rgba(124,58,237,.14) 78%,rgba(124,58,237,.06) 100%)}
+  .panel-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:3px;
+                     background:linear-gradient(95deg,#15803d 0%,#22c55e 38%,#6d28d9 82%,#7c3aed 100%)}
 
   /* PROFILE */
-  .profile-hero{display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center}
+  .profile-hero{position:relative;display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center;
+                padding:30px 32px 32px;border-radius:18px;overflow:hidden;
+                border:1px solid var(--line);
+                background:
+                  radial-gradient(520px 320px at 88% 10%, rgba(124,58,237,.08), transparent 62%),
+                  radial-gradient(560px 340px at 6% 92%, rgba(132,204,22,.12), transparent 64%),
+                  linear-gradient(168deg,#f7fcf5 0%,#ffffff 56%)}
+  .profile-hero::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+                        background:linear-gradient(90deg,var(--brand),var(--leaf) 55%,#7c3aed)}
   .headshot{width:150px;height:150px;border-radius:24px;overflow:hidden;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--leaf));box-shadow:var(--glow)}
   .headshot img{width:100%;height:100%;object-fit:cover}
   .profile-hero h1{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
@@ -75,71 +107,72 @@
   .profile-hero .tagline{color:var(--muted);margin-top:11px;font-size:15px;max-width:520px}
   .quick-links{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   .quick-links a{font-size:13px;font-weight:700;color:var(--brand);border:1px solid var(--line);padding:7px 14px;border-radius:999px;transition:.2s}
-  .quick-links a:hover{background:var(--brand);color:#fff;transform:translateY(-1px)}
+  .quick-links a:hover{background:linear-gradient(135deg,var(--brand),var(--leaf));color:#fff;
+                       border-color:transparent;transform:translateY(-1px);
+                       box-shadow:0 4px 16px rgba(132,204,22,.45)}
 
   /* HOME */
   #home.active{min-height:calc(100vh - 156px);display:flex;flex-direction:column;justify-content:center}
-  .home-hero{display:grid;grid-template-columns:190px minmax(0,1fr) 320px;gap:30px;align-items:center;width:100%}
-  .home-hero .headshot{width:190px;height:190px;border-radius:50%;box-shadow:0 12px 30px rgba(16,90,50,.16)}
-  /* 원형 3분할 디쉬 */
-  .dish{position:relative;width:320px;height:320px;border-radius:50%;overflow:hidden;
-        justify-self:end;background:#fbfdfb;
-        box-shadow:0 14px 30px rgba(16,90,50,.20),0 0 0 7px rgba(255,255,255,.95),
-                   0 0 0 9px rgba(140,160,150,.30),inset 0 2px 10px rgba(0,0,0,.06)}
-  .sec{position:absolute;inset:0;background-repeat:no-repeat;background-size:320px 320px}
-  .s-left{background-image:url("d_green.jpg");background-position:-75px -56px;background-color:#b7df14;
-          -webkit-mask-image:conic-gradient(from 240deg,#000 0 120deg,transparent 120deg);
-          mask-image:conic-gradient(from 240deg,#000 0 120deg,transparent 120deg)}
-  .s-right{background-image:url("d_cactus.jpg");background-position:77px -54px;background-color:#fdd065;
-          -webkit-mask-image:conic-gradient(from 0deg,#000 0 120deg,transparent 120deg);
-          mask-image:conic-gradient(from 0deg,#000 0 120deg,transparent 120deg)}
-  .s-bottom{background-image:url("d_flower.jpg");background-position:-1px 79px;background-color:#fdc7d2;
-          -webkit-mask-image:conic-gradient(from 120deg,#000 0 120deg,transparent 120deg);
-          mask-image:conic-gradient(from 120deg,#000 0 120deg,transparent 120deg)}
+  .home-banner{position:relative;overflow:hidden;color:#eafff1;
+               margin:-56px calc(50% - 50vw) 50px;padding:70px 24px 74px;
+               background:
+                 /* 1. 로고 뒤에서 퍼지는 라임 빛 (브랜드 광원) */
+                 radial-gradient(620px 620px at 78% 48%, rgba(163,230,53,.17), transparent 66%),
+                 /* 2. 아주 옅은 점 격자로 깊이감 */
+                 radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+                 /* 3. 가장자리를 눌러 내용이 떠 보이게 */
+                 radial-gradient(130% 115% at 50% 46%, transparent 52%, rgba(0,0,0,.42) 100%),
+                 /* 4. 바탕 */
+                 linear-gradient(150deg,#05190f 0%,#0a2e1d 46%,#0f4429 100%);
+               background-size:auto, 26px 26px, auto, auto}
+  .home-banner>.home-hero{max-width:var(--max);margin:0 auto}
+  .home-banner .neon{background-image:linear-gradient(95deg,#c6f24d 0%,#6ee7a0 40%,#d8b4fe 100%);
+                     -webkit-background-clip:text;background-clip:text}
+  /* holobiome 로고 조립 애니메이션 */
+  .holostage{position:relative;width:100%;max-width:378px;aspect-ratio:1;justify-self:end;
+             display:grid;place-items:center;pointer-events:none}
+  .holo{position:relative;z-index:3;width:87.3%;aspect-ratio:1;border-radius:50%;background:#fff;
+        overflow:hidden;
+        box-shadow:0 0 0 2px rgba(163,230,53,.80),
+                   0 0 13px rgba(163,230,53,.42),
+                   0 0 32px rgba(132,204,22,.20),
+                   0 18px 42px rgba(0,0,0,.38);
+        animation:ringGlow 6s ease-in-out infinite}
+  @keyframes ringGlow{
+    0%,100%{box-shadow:0 0 0 2px rgba(163,230,53,.70),0 0 11px rgba(163,230,53,.32),
+                       0 0 26px rgba(132,204,22,.15),0 18px 42px rgba(0,0,0,.38)}
+    50%{box-shadow:0 0 0 2px rgba(163,230,53,.92),0 0 16px rgba(163,230,53,.52),
+                   0 0 38px rgba(132,204,22,.26),0 18px 42px rgba(0,0,0,.38)}}
+  .holo .logosvg{width:100%;height:100%;display:block}
 
-  .beams{position:absolute;inset:-60%;
-    animation:stream 34s linear infinite both, shine 15s ease-in-out infinite both;
-    background:repeating-linear-gradient(48deg,
-      rgba(255,255,228,0) 0 12px, rgba(255,255,228,.85) 12px 19px,
-      rgba(255,255,228,0) 19px 35px, rgba(255,248,195,.58) 35px 44px,
-      rgba(255,248,195,0) 44px 57px, rgba(255,255,242,.74) 57px 62px,
-      rgba(255,255,242,0) 62px 76px);
-    -webkit-mask-image:linear-gradient(228deg,#000 0%,rgba(0,0,0,.45) 58%,transparent 100%);
-    mask-image:linear-gradient(228deg,#000 0%,rgba(0,0,0,.45) 58%,transparent 100%)}
-  .sun{position:absolute;left:-10%;top:-34%;width:120%;aspect-ratio:1;border-radius:50%;z-index:5;
-       background:radial-gradient(circle,rgba(255,250,205,.70),rgba(255,245,185,0) 62%);
-       animation:shine 15s ease-in-out infinite both}
-  .s-right .sun{
-       background:radial-gradient(circle,rgba(255,238,170,.78),rgba(255,230,150,0) 60%)}
-  .s-bottom .sun{
-       background:radial-gradient(circle,rgba(255,246,222,.62),rgba(255,240,215,0) 62%)}
-  @keyframes stream{to{transform:translate(56.5px,-50.8px)}}
-  @keyframes shine{0%,100%{opacity:0}40%{opacity:1}56%{opacity:.9}}
-  /* 칸마다 차례로 빛이 들어오며 밝아짐 */
-  .shade{position:absolute;inset:0;z-index:4;
-         background:linear-gradient(214deg,rgba(22,38,30,.26),rgba(22,38,30,.56));
-         animation:dusk 15s ease-in-out infinite both}
-  .s-right .beams,.s-right .sun,.s-right .shade{animation-delay:-5s}
-  .s-bottom .beams,.s-bottom .sun,.s-bottom .shade{animation-delay:-10s}
-  .s-right .beams{animation-delay:0s,-5s}
-  .s-bottom .beams{animation-delay:0s,-10s}
-  @keyframes dusk{0%,100%{opacity:1}40%{opacity:0}56%{opacity:.08}}
-
-  /* 칸 구분선 */
-  .dv{position:absolute;left:calc(50% - 2.5px);top:0;width:5px;height:50%;z-index:6;
-      transform-origin:bottom center;border-radius:3px;
-      background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.86));
-      box-shadow:0 0 4px rgba(70,95,85,.38)}
-  .d2{transform:rotate(120deg)}
-  .d3{transform:rotate(240deg)}
-  .hub{position:absolute;left:50%;top:50%;width:17px;height:17px;z-index:7;border-radius:50%;
-       transform:translate(-50%,-50%);background:#fff;
-       box-shadow:0 0 0 2px rgba(32,130,78,.35),0 1px 4px rgba(70,95,85,.35)}
-
+  /* 미생물이 원 둘레를 도는 궤도 */
+  .orbit{position:absolute;width:91.5%;height:91.5%;z-index:2;animation:spin linear infinite}
+  .orbit i{position:absolute;left:50%;top:0;transform:translateX(-50%);
+           background:#a3e635;border-radius:5px;box-shadow:0 0 7px rgba(163,230,53,.65)}
+  .orbit i.coc{width:2.3%;aspect-ratio:1;height:auto;border-radius:50%}
+  .orbit i.rod{width:5.2%;aspect-ratio:18/7;height:auto}
+  .orbit i.o2{top:auto;bottom:0}
+  .orbit i.o3{left:0;top:50%;transform:translateY(-50%)}
+  .orbit i.o4{left:auto;right:0;top:50%;transform:translateY(-50%)}
+  .orbit.r1{animation-duration:17s}
+  .orbit.r2{animation-duration:24s;animation-direction:reverse;width:98.9%;height:98.9%}
+  .orbit.r3{animation-duration:31s;width:94.2%;height:94.2%}
+  .orbit.r4{animation-duration:20s;animation-direction:reverse;width:96.3%;height:96.3%}
+  .orbit.r5{animation-duration:27s;width:97.9%;height:97.9%}
+  .orbit.r6{animation-duration:22s;animation-direction:reverse;width:92.6%;height:92.6%}
+  @keyframes spin{to{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){
-    .beams,.sun{animation:none!important}
-    .shade{display:none}
+    .holo,.orbit,.panel,.mchar{animation:none!important}
+    *{transition-duration:.01ms!important}
   }
+  @media(max-width:1060px){
+    .home-hero{grid-template-columns:190px minmax(0,1fr);row-gap:26px}
+    .holostage{grid-column:1 / -1;justify-self:center;max-width:300px}
+  }
+
+  .home-hero{display:grid;grid-template-columns:190px minmax(0,1fr) 380px;gap:28px;align-items:center;width:100%}
+  .home-hero .headshot{width:190px;height:190px;border-radius:50%;
+                       box-shadow:0 0 0 7px rgba(255,255,255,.10),0 22px 50px rgba(0,0,0,.40)}
 
   .mascots{display:flex;align-items:flex-end;gap:4px}
   .mchar{width:80px;height:auto;filter:drop-shadow(0 6px 10px rgba(16,90,50,.18));animation:bob 3.4s ease-in-out infinite}
@@ -147,14 +180,23 @@
   .mchar.m2{width:74px;animation-delay:.5s}
   .mchar.m3{width:82px;animation-delay:1s}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-  .home-id h1{font-size:clamp(28px,3.6vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
-  .home-id .role{color:var(--brand);font-weight:700;margin-top:14px;font-size:16px;line-height:1.75}
-  .home-intro{color:#2c4034;font-size:16px;line-height:1.8;margin:22px 0 0;text-align:left;max-width:none}
-  .home-id .quick-links{margin-top:24px}
+  .home-id h1{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.08;color:#fff}
+  .home-id .role{color:#cdf05f;font-weight:700;margin-top:14px;font-size:17px;line-height:1.75}
+  .home-intro{color:#eaf6ee;font-size:17px;line-height:1.85;margin:22px 0 0;text-align:left;max-width:none}
+  .home-id .quick-links{margin-top:26px}
+  /* KNU RED (C10 M100 Y100 K0, PANTONE DS87-1C) = #e60000
+     어두운 배너 위에서는 명도만 살짝 올려 가독성 확보 */
+  .home-id .role .knu{color:#f23b2e;font-weight:800;letter-spacing:-.005em}
+  .home-id .quick-links a.qcontact{cursor:pointer}
+  .home-id .quick-links a{color:#fff;border-color:rgba(234,255,241,.55);background:rgba(255,255,255,.07);font-size:14.5px;font-weight:800;padding:10px 19px}
+  .home-id .quick-links a:hover{background:linear-gradient(135deg,#84cc16,#a3e635);color:#0b2412;
+                                border-color:transparent;box-shadow:0 6px 18px rgba(132,204,22,.45)}
 
-  .home-news{margin-top:46px}
+  .home-news{margin-top:0}
   .home-news-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(22,163,74,.28);padding-bottom:10px}
-  .home-news-head h3{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  .home-news-head h3{font-size:19px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;
+                     color:transparent;background:linear-gradient(95deg,#15803d 0%,#22c55e 38%,#6d28d9 82%,#7c3aed 100%);
+                     -webkit-background-clip:text;background-clip:text}
   .news-more{background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s}
   .news-more:hover{color:var(--brand)}
   .home-news-item{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;color:var(--text);cursor:pointer;transition:.2s}
@@ -162,7 +204,7 @@
   .n-thumb{display:block;margin-top:12px;max-width:340px;width:100%;border-radius:12px;border:1px solid var(--line)}
   .btn-cta{padding:12px 26px;border-radius:12px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;border:1px solid transparent;transition:.25s}
   .btn-cta.ghost{background:#fff;border-color:var(--line);color:var(--brand)}
-  .btn-cta:hover{transform:translateY(-2px);box-shadow:var(--glow)}
+  .btn-cta:hover{transform:translateY(-2px);box-shadow:var(--glow),0 0 20px rgba(163,230,53,.45)}
 
   /* ABOUT */
   .about-body{margin-top:30px;font-size:16px;color:#2c4034}
@@ -174,13 +216,43 @@
   .icard h4{font-size:16px;font-weight:800;margin-bottom:6px}
   .icard p{font-size:13.5px;color:var(--muted)}
   .topics{margin-top:34px}
-  .tcard{display:grid;grid-template-columns:58px 1fr;gap:24px;align-items:start;padding:34px 0;border-top:1px solid var(--line)}
-  .tcard:first-child{border-top:0;padding-top:10px}
-  .tnum{font-size:38px;font-weight:900;line-height:1;color:transparent;background:linear-gradient(135deg,var(--brand),var(--leaf));-webkit-background-clip:text;background-clip:text}
-  .tcard h4{font-size:21px;font-weight:800;line-height:1.35;margin-bottom:12px;letter-spacing:-.01em}
+  .tcard{display:grid;grid-template-columns:22px 1fr;gap:18px;align-items:start;
+          padding:26px 24px 30px;margin-top:22px;border:1px solid var(--line);border-radius:18px;
+          background:linear-gradient(170deg,#f6fbf4,#ffffff 55%)}
+  .tcard:nth-child(2n){background:linear-gradient(170deg,#f8f6fd,#ffffff 55%)}
+  .tcard:first-child{margin-top:16px}
+  .tnum{width:14px;height:14px;margin-top:11px;border-radius:50%;
+        background:linear-gradient(135deg,var(--brand),var(--neon));
+        box-shadow:0 0 0 4px rgba(163,230,53,.18),0 0 14px rgba(163,230,53,.75)}
+  .tcard h4{position:relative;display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;
+            line-height:1.35;letter-spacing:-.01em;padding-bottom:12px}
+  .tcard h4::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
+                   background:linear-gradient(95deg,#22c55e 0%,#6d28d9 55%,rgba(124,58,237,0) 100%)}
   .tcard p{font-size:15.5px;color:#2c4034;line-height:1.85;margin-bottom:14px}
   .tcard p:last-child{margin-bottom:0}
   .tcard .t-fig{display:block;width:100%;max-width:560px;border-radius:14px;border:1px solid var(--line);margin-top:6px}
+  .t-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:30px;align-items:start;margin-top:14px}
+  .t-split.nofig{grid-template-columns:1fr}
+  .t-split.nofig>div:first-child{display:none}
+  .t-figwrap{margin:0}
+  .t-figwrap{position:relative;border-radius:14px;overflow:hidden;
+              border:1px solid var(--line);background:#fff;
+              padding:22px 18px 18px}
+  .t-figwrap::before{content:"";position:absolute;inset:0 0 auto;height:5px;z-index:2;
+                     background:linear-gradient(90deg,var(--brand),var(--leaf) 55%,#7c3aed)}
+  .t-figwrap img{display:block;width:100%;height:auto}
+  .t-figwrap figcaption{font-size:11.5px;color:#5d7467;line-height:1.6;margin-top:9px}
+  .t-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .jbadge{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+          background:#fff;border:1px solid rgba(190,18,60,.35);border-radius:10px;
+          padding:7px 14px 7px 8px;font-size:12.5px;font-weight:600;color:#3a1420;line-height:1.35;
+          box-shadow:0 0 14px rgba(225,29,72,.18);
+          transition:border-color .18s,box-shadow .18s,transform .18s}
+  .jbadge b{flex:none;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;
+            font-size:10.5px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:6px;
+            box-shadow:0 0 12px rgba(244,63,94,.70)}
+  .jbadge:hover{border-color:#e11d48;transform:translateY(-1px);
+                box-shadow:0 0 24px rgba(225,29,72,.42)}
   .tcard .t-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
   .tcard .t-tags span{font-size:11.5px;font-weight:700;color:var(--brand);border:1px solid rgba(22,163,74,.28);padding:4px 11px;border-radius:999px;background:rgba(22,163,74,.06)}
 
@@ -205,11 +277,32 @@
 
   /* PUBLICATIONS */
   .pub-wrap{margin-top:24px}
+  .pub-scholar{font-size:14px;color:var(--muted);margin:2px 0 16px}
+  .pub-scholar a{color:var(--brand);font-weight:800}
+  .pub-scholar a:hover{text-decoration:underline}
+  .pub-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+  #pub-q{flex:1 1 280px;min-width:0;font-family:inherit;font-size:14.5px;color:var(--text);
+         padding:11px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;
+         transition:border-color .18s,box-shadow .18s}
+  #pub-q:focus{outline:0;border-color:rgba(132,204,22,.75);box-shadow:0 0 0 3px rgba(132,204,22,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted);
+        background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px;
+        transition:.18s}
+  .chip:hover{color:var(--brand);border-color:rgba(22,163,74,.45)}
+  .chip.on{color:#fff;border-color:transparent;
+           background:linear-gradient(135deg,var(--brand),var(--leaf));
+           box-shadow:0 3px 12px rgba(132,204,22,.38)}
+  .pub-count{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .pub-empty{padding:28px 0;color:var(--muted);font-size:14.5px}
   .pub-cat{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);padding-bottom:10px;border-bottom:2px solid rgba(22,163,74,.28)}
   .pub-cat.second{margin-top:44px}
   .year-group{display:grid;grid-template-columns:84px 1fr;gap:6px 22px;padding:22px 0;border-top:1px solid var(--line)}
   .year-group:first-child{border-top:0;padding-top:6px}
-  .year-label{grid-column:1;grid-row:1;font-size:22px;font-weight:900;color:var(--brand);line-height:1.3}
+  .year-label{grid-column:1;grid-row:1;font-size:22px;font-weight:900;line-height:1.3;
+              border-left:4px solid var(--leaf);padding-left:10px;
+              color:transparent;background:linear-gradient(135deg,var(--brand),var(--leaf));
+              -webkit-background-clip:text;background-clip:text}
   .pub-item{grid-column:2;padding:13px 16px;border-radius:12px;border:1px solid transparent;transition:.2s}
   .pub-item:hover{background:var(--card);border-color:var(--line);box-shadow:0 8px 20px rgba(16,90,50,.05)}
   .pub-item .p-title{font-weight:700;font-size:15px;line-height:1.45}
@@ -218,10 +311,10 @@
   .cf{color:var(--brand);font-weight:800;font-size:.9em}
   .pub-item .p-venue{font-size:12.5px;font-weight:700;color:var(--brand-2);margin-top:5px;font-style:italic}
   .p-vol{font-style:normal;font-weight:600;color:var(--muted);margin-left:6px}
-  .hb{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-3));padding:2px 8px;border-radius:6px;vertical-align:middle;font-style:normal;letter-spacing:.02em;text-decoration:none;transition:.2s}
-  a.hb:hover{filter:brightness(1.08);box-shadow:0 4px 12px rgba(22,163,74,.4);transform:translateY(-1px)}
-  .hb.alt{background:#fff;color:var(--brand);border:1px solid rgba(22,163,74,.45)}
-  a.hb.alt:hover{background:var(--bg-soft);box-shadow:0 4px 12px rgba(22,163,74,.2)}
+  .hb{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7c3aed,#6d28d9);padding:2px 8px;border-radius:6px;vertical-align:middle;font-style:normal;letter-spacing:.02em;text-decoration:none;transition:.2s;box-shadow:0 0 10px rgba(124,58,237,.38)}
+  a.hb:hover{filter:brightness(1.10);box-shadow:0 4px 13px rgba(124,58,237,.45);transform:translateY(-1px)}
+  .hb.alt{background:#fff;color:#6d28d9;border:1px solid rgba(124,58,237,.45)}
+  a.hb.alt:hover{background:#f7f4fe;box-shadow:0 4px 12px rgba(124,58,237,.22)}
   .hb.news{background:#fff;color:#1d4ed8;border:1px solid rgba(29,78,216,.4)}
   a.hb.news:hover{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.3)}
   .hb.cover{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:1px solid rgba(180,83,9,.5)}
@@ -232,7 +325,11 @@
   /* CV */
   .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:26px}
   .cv-col h3{font-size:17px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:9px}
-  .cv-col h3 .cvic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:linear-gradient(135deg,var(--bg-mint),#fff);border:1px solid var(--line)}
+  .cv-col h3 .cvic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+                   color:var(--brand);border:1px solid rgba(22,163,74,.22);
+                   background:linear-gradient(140deg,rgba(132,204,22,.14),rgba(255,255,255,.9) 70%);
+                   box-shadow:0 2px 6px rgba(16,90,50,.07)}
+  .cv-col h3 .cvsvg{width:19px;height:19px;display:block}
   .timeline{position:relative;padding-left:22px}
   .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
   .tl-item{position:relative;padding-bottom:22px}
@@ -247,42 +344,88 @@
   /* CONTACT */
   .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;padding:38px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 40px rgba(16,90,50,.08)}
   .info-row{display:flex;gap:13px;align-items:center;margin-bottom:16px}
-  .info-row .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,var(--bg-mint),#fff);border:1px solid var(--line);flex-shrink:0}
+  .info-row .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+                color:var(--brand);border:1px solid rgba(22,163,74,.22);
+                background:linear-gradient(140deg,rgba(132,204,22,.14),rgba(255,255,255,.9) 70%);
+                box-shadow:0 2px 6px rgba(16,90,50,.07)}
+  .info-row .ic .cvsvg{width:21px;height:21px;display:block}
   .info-row .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
   .info-row .val{font-weight:600;font-size:14.5px}
   .links-panel{display:flex;flex-direction:column;justify-content:center;padding:30px;border-radius:16px;background:linear-gradient(135deg,var(--bg-mint),rgba(132,204,22,.14));border:1px solid var(--line)}
   .links-panel h4{font-size:17px;font-weight:800;margin-bottom:16px}
+  .links-panel.art{padding:20px 18px;align-items:center}
+  .links-panel.art img{width:100%;max-width:460px;height:auto;display:block;
+                       filter:drop-shadow(0 8px 16px rgba(16,90,50,.16))}
   .link-btns{display:flex;flex-wrap:wrap;gap:10px}
   .link-btns a{padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--brand);transition:.2s}
   .link-btns a:hover{background:var(--brand);color:#fff;transform:translateY(-2px)}
 
-  footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px;background:var(--bg-mint)}
+  footer{padding:30px 0;border-top:1px solid rgba(163,230,53,.25);text-align:center;
+         color:#bcd9c6;font-size:13px;background:var(--ink);
+         box-shadow:inset 0 1px 0 rgba(163,230,53,.18)}
 
   @media(max-width:820px){
     .hero-inner{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}
-    .profile-hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px}
+    .profile-hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px;padding:26px 20px 28px}
+    .panel-head{padding:14px 16px 16px}
+    h2.section-title{font-size:clamp(22px,6vw,28px)}
+    .head-char{gap:14px}
+    .head-char .section-title{font-size:clamp(22px,6vw,28px)}
+    .eyebrow{font-size:11.5px;letter-spacing:.2em;margin-bottom:8px}
+    .panels{padding:40px 0 70px}
+    .wrap{padding:0 18px}
+    .t-figwrap{padding:14px 12px 12px}
+    .jbadge{font-size:11.5px;padding:6px 11px 6px 7px;gap:8px}
+    .jbadge b{font-size:9.5px;padding:3px 7px}
     #home.active{min-height:0}
     .home-hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}
     .home-hero .headshot{justify-self:center}
+    .holostage{justify-self:center;max-width:min(240px,66vw);order:3}
+    .home-banner{padding:44px 20px 50px;margin-bottom:38px}
     .mascots{justify-content:center;order:3}
     .home-intro{text-align:left;margin-left:auto;margin-right:auto}
     .home-id .quick-links{justify-content:center}
     .quick-links{justify-content:center}
     .interests{grid-template-columns:1fr}
-    .tcard{grid-template-columns:1fr;gap:10px;padding:26px 0}
-    .tnum{font-size:30px}
-    .tcard h4{font-size:18px}
+    .t-split{grid-template-columns:1fr;gap:16px}
+    .tcard{grid-template-columns:14px 1fr;gap:12px;padding:22px 18px 24px;margin-top:18px}
+    .tnum{width:12px;height:12px;margin-top:9px}
+    .tcard h4{font-size:18px;gap:0;padding-bottom:10px}
+    .tcard p{font-size:15px;line-height:1.8}
     .proj-grid,.contact-box,.cv-grid{grid-template-columns:1fr}
     .cv-grid{gap:34px}
     .nav-links{display:none}
     .burger{display:block}
-    .nav-links.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.98);padding:16px;gap:6px;border-bottom:1px solid var(--line)}
-    .nav-links.open .tab-btn{text-align:left}
+    .nav-links.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:rgba(9,45,28,.98);padding:16px;gap:6px;border-bottom:1px solid rgba(163,230,53,.22)}
+    .nav-links{align-items:center;align-self:center}
+    .nav-links.open{align-items:stretch}
+    .nav-links.open .tab-btn{text-align:left;justify-content:flex-start;padding:12px 14px}
+    .nav-links.open .tab-btn.active::after{bottom:6px;left:14px;right:auto;width:36px}
     .year-group{grid-template-columns:1fr;gap:8px}
     .year-label,.pub-item{grid-column:1}
     .year-label{font-size:19px}
     .news{grid-template-columns:1fr;gap:2px}
   }
+  /* 폰: 사진과 로고를 첫 줄에 나란히 두어 바로 보이게 */
+  @media(max-width:560px){
+    .home-hero{grid-template-columns:1fr;justify-items:center;row-gap:18px}
+    .home-hero .headshot{display:none}          /* 폰에서는 로고를 대표 이미지로 */
+    .holostage{grid-row:1;order:0;max-width:min(216px,60vw)}
+    .home-id{grid-row:2}
+    .home-id h1{font-size:30px}
+    .home-id .role{font-size:15px;margin-top:10px}
+    .home-intro{font-size:15.5px;margin-top:16px}
+    .home-id .quick-links{margin-top:18px}
+    .home-id .quick-links a{font-size:13.5px;padding:9px 15px}
+    .home-banner{padding:34px 18px 40px;margin-bottom:32px}
+    .tcard{padding:20px 14px 22px;grid-template-columns:12px 1fr;gap:10px}
+    .tcard h4{font-size:17px}
+    .wrap{padding:0 15px}
+    .pub-tools{gap:9px}
+    .chip{font-size:12px;padding:6px 11px}
+    .head-mascot{width:72px}
+  }
+
 </style>
 </head>
 <body>
@@ -312,21 +455,23 @@
         <div class="home-hero">
           <div class="headshot"><img src="profile.jpg" alt="Jin-Soo Son" onerror="this.remove();this.parentNode.textContent='JS'"></div>
           <div class="home-id">
-            <h1>Jin-Soo Son, Ph.D.</h1>
-            <div class="role">Research Professor, Advanced Bio-resource Research Center,<br>Kyungpook National University, Daegu, South Korea</div>
+            <h1>Jin-Soo Son, <span class="neon">Ph.D.</span></h1>
+            <div class="role">Research Professor,<br>Advanced Bio-resource Research Center,<br><span class="knu">Kyungpook National University</span>,<br>Daegu, South Korea</div>
             <p class="home-intro">I study how organisms communicate within ecosystems, with microorganisms at the center of my work. Building on this, I explore and harness their capabilities to tackle environmental and agricultural challenges.</p>
             <div class="quick-links">
-              <a href="mailto:jinsoo@knu.ac.kr">Email</a>
-              <a href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
-              <a href="https://orcid.org/0000-0003-1034-5144" target="_blank" rel="noopener">ORCID</a>
+              <a class="qcontact ql-contact" data-tab="contact" role="button" tabindex="0">Contact</a>
+              <a class="ql-scholar" href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
+              <a class="ql-orcid" href="https://orcid.org/0000-0003-1034-5144" target="_blank" rel="noopener">ORCID</a>
             </div>
           </div>
-          <div class="dish" aria-hidden="true">
-            <span class="sec s-left"><i class="sun"></i><i class="shade"></i><i class="beams"></i></span>
-            <span class="sec s-right"><i class="sun"></i><i class="shade"></i><i class="beams"></i></span>
-            <span class="sec s-bottom"><i class="sun"></i><i class="shade"></i><i class="beams"></i></span>
-            <span class="dv d1"></span><span class="dv d2"></span><span class="dv d3"></span>
-            <span class="hub"></span>
+          <div class="holostage" aria-hidden="true">
+            <span class="orbit r1"><i class="rod"></i></span>
+            <span class="orbit r2"><i class="coc"></i></span>
+            <span class="orbit r3"><i class="rod o2"></i></span>
+            <span class="orbit r4"><i class="coc o3"></i></span>
+            <span class="orbit r5"><i class="rod o4"></i></span>
+            <span class="orbit r6"><i class="coc o2"></i></span>
+            <div class="holo"><svg class="logosvg" viewBox="162 -42 1184 1184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plant microbiome logo"><defs><linearGradient id="g0_1" gradientUnits="userSpaceOnUse" x1="1071.070" y1="160.085" x2="1093.097" y2="206.806"><stop offset="0" stop-color="#7abe03"/><stop offset="1" stop-color="#7ac003"/></linearGradient><linearGradient id="g0_2" gradientUnits="userSpaceOnUse" x1="893.556" y1="198.413" x2="991.643" y2="222.525"><stop offset="0" stop-color="#7bbd02"/><stop offset="1" stop-color="#7ac004"/></linearGradient><linearGradient id="g0_3" gradientUnits="userSpaceOnUse" x1="1123.139" y1="241.439" x2="1098.357" y2="228.530"><stop offset="0" stop-color="#7fc404"/><stop offset="1" stop-color="#81c403"/></linearGradient><linearGradient id="g0_4" gradientUnits="userSpaceOnUse" x1="511.577" y1="487.736" x2="651.586" y2="236.956"><stop offset="0" stop-color="#65ad02"/><stop offset="1" stop-color="#72b902"/></linearGradient><linearGradient id="g0_5" gradientUnits="userSpaceOnUse" x1="993.409" y1="303.683" x2="1008.611" y2="225.930"><stop offset="0" stop-color="#7ac003"/><stop offset="1" stop-color="#7dc103"/></linearGradient><linearGradient id="g0_6" gradientUnits="userSpaceOnUse" x1="847.567" y1="242.996" x2="847.458" y2="279.011"><stop offset="0" stop-color="#7bbf03"/><stop offset="1" stop-color="#7ec305"/></linearGradient><linearGradient id="g0_7" gradientUnits="userSpaceOnUse" x1="1118.914" y1="306.903" x2="1047.853" y2="322.812"><stop offset="0" stop-color="#7fc403"/><stop offset="1" stop-color="#81c504"/></linearGradient><linearGradient id="g0_8" gradientUnits="userSpaceOnUse" x1="882.992" y1="341.025" x2="870.205" y2="286.412"><stop offset="0" stop-color="#7cc003"/><stop offset="1" stop-color="#7dc102"/></linearGradient><linearGradient id="g0_9" gradientUnits="userSpaceOnUse" x1="796.222" y1="287.758" x2="758.622" y2="398.565"><stop offset="0" stop-color="#78bd03"/><stop offset="1" stop-color="#7bc003"/></linearGradient><linearGradient id="g0_10" gradientUnits="userSpaceOnUse" x1="995.432" y1="357.690" x2="975.498" y2="325.623"><stop offset="0" stop-color="#7fc303"/><stop offset="1" stop-color="#81c403"/></linearGradient><linearGradient id="g0_11" gradientUnits="userSpaceOnUse" x1="950.229" y1="405.687" x2="1033.588" y2="433.855"><stop offset="0" stop-color="#7fc103"/><stop offset="1" stop-color="#7ec404"/></linearGradient><linearGradient id="g0_12" gradientUnits="userSpaceOnUse" x1="869.217" y1="476.378" x2="855.598" y2="433.456"><stop offset="0" stop-color="#7cc103"/><stop offset="1" stop-color="#7ec003"/></linearGradient><linearGradient id="g1_1" gradientUnits="userSpaceOnUse" x1="756.397" y1="937.686" x2="679.842" y2="563.207"><stop offset="0" stop-color="#9e6015"/><stop offset="1" stop-color="#ae6d1a"/></linearGradient><linearGradient id="g1_2" gradientUnits="userSpaceOnUse" x1="644.581" y1="585.791" x2="827.350" y2="808.622"><stop offset="0" stop-color="#ac6c19"/><stop offset="1" stop-color="#b06f1b"/></linearGradient><linearGradient id="g1_3" gradientUnits="userSpaceOnUse" x1="908.482" y1="764.467" x2="933.245" y2="743.805"><stop offset="0" stop-color="#a76516"/><stop offset="1" stop-color="#a56818"/></linearGradient><linearGradient id="g1_4" gradientUnits="userSpaceOnUse" x1="554.299" y1="750.816" x2="529.938" y2="770.899"><stop offset="0" stop-color="#a46516"/><stop offset="1" stop-color="#a66616"/></linearGradient><linearGradient id="g1_5" gradientUnits="userSpaceOnUse" x1="713.738" y1="793.030" x2="713.790" y2="855.974"><stop offset="0" stop-color="#a46618"/><stop offset="1" stop-color="#a76818"/></linearGradient><linearGradient id="g1_6" gradientUnits="userSpaceOnUse" x1="878.871" y1="816.269" x2="851.371" y2="798.934"><stop offset="0" stop-color="#a16417"/><stop offset="1" stop-color="#a46519"/></linearGradient><linearGradient id="g1_7" gradientUnits="userSpaceOnUse" x1="612.484" y1="828.448" x2="592.806" y2="803.325"><stop offset="0" stop-color="#a36416"/><stop offset="1" stop-color="#a46619"/></linearGradient><linearGradient id="g1_8" gradientUnits="userSpaceOnUse" x1="808.971" y1="870.345" x2="798.943" y2="839.360"><stop offset="0" stop-color="#a26317"/><stop offset="1" stop-color="#a36417"/></linearGradient></defs><path fill="url(#g0_1)" fill-rule="evenodd" d="M 1034.930,208.250 C 1026.760,204.111 1022.332,196.027 1023.666,187.685 C 1024.589,181.913 1029.707,174.981 1035.000,172.332 C 1043.201,168.228 1090.816,159.726 1113.309,158.350 C 1126.037,157.571 1130.949,158.987 1136.383,165.002 C 1148.092,177.962 1139.135,196.451 1120.162,198.485 C 1105.169,200.092 1077.187,204.434 1061.781,207.544 C 1052.365,209.445 1043.693,211.000 1042.510,211.000 C 1041.327,211.000 1037.916,209.762 1034.930,208.250 Z"/><path fill="url(#g0_2)" fill-rule="evenodd" d="M 892.168,245.854 C 880.192,239.926 878.486,221.500 889.087,212.581 C 893.009,209.280 921.104,195.134 933.537,190.199 C 944.208,185.964 955.354,182.436 969.000,178.973 C 986.221,174.603 996.165,177.506 1001.529,188.470 C 1004.962,195.487 1004.592,201.273 1000.323,207.348 C 996.358,212.990 992.315,215.471 983.769,217.507 C 964.275,222.151 942.655,230.308 919.113,241.900 C 904.888,248.905 899.831,249.647 892.168,245.854 Z"/><path fill="url(#g0_3)" fill-rule="evenodd" d="M 1103.401,251.095 C 1097.627,248.472 1094.696,243.944 1094.183,236.854 C 1093.632,229.229 1096.920,223.185 1103.302,220.096 C 1112.859,215.470 1122.196,218.654 1127.097,228.210 C 1129.477,232.851 1129.484,237.350 1127.119,242.500 C 1124.934,247.258 1122.704,249.390 1117.746,251.462 C 1112.895,253.488 1108.420,253.374 1103.401,251.095 Z"/><path fill="url(#g0_4)" fill-rule="evenodd" d="M 714.500,627.835 C 709.000,627.432 703.069,626.839 701.320,626.519 L 698.140,625.936 700.528,620.718 C 705.016,610.909 706.400,602.738 706.326,586.500 C 706.267,573.638 705.882,570.076 703.625,561.509 C 695.580,530.970 676.138,509.784 649.000,501.980 C 642.460,500.100 637.531,499.708 610.500,498.918 C 568.981,497.704 548.605,494.972 525.746,487.552 C 477.309,471.831 438.337,440.008 411.180,394.000 C 390.608,359.148 372.843,303.044 367.897,257.305 C 366.812,247.281 366.865,245.641 368.403,241.616 C 372.236,231.578 378.731,228.811 408.661,224.462 C 490.688,212.543 566.310,227.134 624.500,266.108 C 680.795,303.812 712.034,361.964 708.512,422.500 C 707.401,441.613 703.148,468.087 701.211,467.949 C 700.820,467.921 698.044,464.434 695.042,460.199 C 674.580,431.333 641.894,395.226 614.240,370.939 C 575.997,337.353 531.150,309.785 485.018,291.507 C 477.218,288.417 470.397,286.034 469.860,286.213 C 468.744,286.585 468.350,286.284 494.726,305.224 C 529.227,329.998 546.173,343.205 573.250,366.424 C 579.712,371.966 584.999,376.725 585.000,377.000 C 585.000,377.275 578.138,377.501 569.750,377.502 C 553.194,377.505 542.586,379.202 534.145,383.199 L 529.500,385.398 533.000,385.731 C 572.949,389.532 600.077,398.464 624.441,415.838 C 633.885,422.573 656.174,443.894 666.948,456.500 C 680.683,472.570 695.984,493.823 706.076,510.849 C 709.526,516.670 710.571,517.814 711.100,516.349 C 711.467,515.332 713.208,510.450 714.969,505.500 C 729.212,465.459 754.508,432.090 789.000,407.843 C 797.352,401.972 814.990,391.826 823.706,387.879 C 844.700,378.373 861.021,371.693 873.000,367.707 C 880.425,365.236 891.000,361.601 896.500,359.629 C 902.000,357.657 907.850,356.036 909.500,356.027 C 923.978,355.949 934.887,370.763 929.625,383.355 C 925.960,392.127 920.810,395.239 895.500,403.978 C 873.704,411.503 861.962,412.985 852.133,409.451 C 847.345,407.729 846.902,407.730 840.464,409.472 C 823.768,413.992 807.008,424.964 790.450,442.214 C 777.184,456.035 769.275,467.442 760.441,485.500 C 749.553,507.752 743.131,530.991 740.961,555.989 C 739.054,577.945 742.647,604.811 749.487,619.752 C 751.396,623.923 751.740,625.542 750.836,626.102 C 749.773,626.759 745.595,627.170 728.500,628.303 C 726.300,628.449 720.000,628.238 714.500,627.835 Z"/><path fill="url(#g0_5)" fill-rule="evenodd" d="M 952.636,301.813 C 947.170,300.305 940.480,293.565 939.016,288.091 C 936.870,280.065 940.708,270.206 947.805,265.511 C 955.018,260.741 1035.241,229.119 1042.243,228.287 C 1053.704,226.924 1064.908,236.674 1064.978,248.071 C 1065.005,252.474 1060.395,261.750 1056.932,264.258 C 1052.186,267.697 965.992,301.733 960.285,302.422 C 958.203,302.674 954.761,302.400 952.636,301.813 Z"/><path fill="url(#g0_6)" fill-rule="evenodd" d="M 836.500,281.338 C 826.955,276.306 823.583,267.082 827.609,257.020 C 829.372,252.614 839.099,244.110 845.375,241.488 C 853.821,237.959 864.265,241.878 868.595,250.200 C 870.469,253.802 870.379,262.399 868.424,266.518 C 866.989,269.543 855.802,279.026 850.316,281.868 C 847.215,283.475 840.030,283.199 836.500,281.338 Z"/><path fill="url(#g0_7)" fill-rule="evenodd" d="M 1060.637,359.535 C 1052.814,356.746 1048.000,349.876 1048.000,341.500 C 1048.000,335.522 1049.751,331.552 1055.786,323.843 C 1063.510,313.977 1071.210,301.607 1077.784,288.500 C 1084.154,275.801 1087.194,272.069 1093.218,269.553 C 1106.203,264.129 1119.411,272.981 1119.252,287.000 C 1119.087,301.526 1101.563,334.319 1085.000,351.095 C 1078.880,357.293 1076.637,358.903 1072.807,359.846 C 1066.941,361.289 1065.449,361.251 1060.637,359.535 Z"/><path fill="url(#g0_8)" fill-rule="evenodd" d="M 846.459,351.120 C 835.803,346.280 832.112,333.689 838.184,322.887 C 839.537,320.479 847.645,312.768 859.366,302.743 C 890.590,276.034 891.617,275.389 901.552,276.213 C 911.990,277.078 919.000,284.684 919.000,295.144 C 919.000,303.272 916.270,307.700 906.733,315.038 C 902.205,318.522 892.948,326.126 886.163,331.936 C 866.444,348.821 864.004,350.682 860.030,351.873 C 854.765,353.450 851.146,353.249 846.459,351.120 Z"/><path fill="url(#g0_9)" fill-rule="evenodd" d="M 747.168,400.256 C 742.211,397.042 738.000,389.533 738.000,383.909 C 738.000,371.165 756.181,332.505 772.500,310.546 C 787.933,289.781 792.532,286.064 802.849,286.022 C 809.257,285.996 813.948,288.037 817.949,292.594 C 822.298,297.548 823.596,302.759 822.122,309.346 C 821.162,313.634 819.450,316.487 813.450,323.800 C 799.070,341.324 786.960,362.292 778.645,384.056 C 773.438,397.687 767.298,403.000 756.750,403.000 C 752.611,403.000 750.442,402.379 747.168,400.256 Z"/><path fill="url(#g0_10)" fill-rule="evenodd" d="M 957.142,367.841 C 948.699,363.662 944.533,354.311 947.073,345.239 C 949.040,338.215 954.789,333.017 965.000,329.033 C 969.675,327.208 979.662,323.080 987.194,319.858 C 1002.958,313.114 1006.860,312.631 1014.559,316.468 C 1019.959,319.158 1024.540,325.030 1025.585,330.599 C 1025.927,332.424 1025.515,336.155 1024.639,339.170 C 1022.198,347.568 1018.141,350.712 999.715,358.484 C 970.894,370.642 965.289,371.874 957.142,367.841 Z"/><path fill="url(#g0_11)" fill-rule="evenodd" d="M 946.007,459.407 C 935.164,454.705 931.127,443.158 936.533,432.309 C 939.640,426.076 943.520,423.310 956.000,418.437 C 975.591,410.787 994.225,400.197 1010.561,387.427 C 1015.746,383.373 1021.294,379.382 1022.889,378.557 C 1035.953,371.802 1051.924,381.108 1051.968,395.500 C 1051.987,401.695 1048.054,408.896 1041.391,414.868 C 1022.400,431.889 999.289,445.661 971.326,456.621 C 959.051,461.432 952.371,462.167 946.007,459.407 Z"/><path fill="url(#g0_12)" fill-rule="evenodd" d="M 837.288,477.017 C 829.553,476.444 827.321,475.867 823.366,473.417 C 810.043,465.166 811.058,446.160 825.210,438.903 C 828.438,437.247 831.184,437.000 846.351,437.000 C 857.984,437.000 868.642,436.351 878.391,435.048 C 891.059,433.355 893.588,433.273 897.428,434.428 C 905.615,436.892 910.383,441.961 912.401,450.346 C 914.001,456.994 908.174,467.836 901.061,471.443 C 895.612,474.207 866.159,478.144 853.144,477.849 C 849.490,477.766 842.355,477.392 837.288,477.017 Z"/><path fill="url(#g1_1)" fill-rule="evenodd" d="M 711.500,942.399 C 676.331,938.897 662.987,936.378 637.000,928.338 C 598.942,916.563 561.593,896.438 529.015,870.153 C 507.656,852.919 479.396,823.206 462.231,799.934 C 421.675,744.950 399.978,687.166 400.008,634.216 C 400.022,607.759 404.289,594.000 412.480,594.000 C 416.529,594.000 417.694,596.775 418.390,608.074 C 421.108,652.236 435.324,699.899 457.245,738.346 C 478.882,776.293 513.556,817.631 544.500,842.371 C 603.730,889.726 672.961,913.914 742.920,911.696 C 800.974,909.855 855.267,891.078 902.000,856.678 C 948.889,822.162 987.571,772.426 1011.798,715.500 C 1026.700,680.487 1038.410,637.031 1040.902,607.498 C 1041.801,596.833 1043.334,594.000 1048.203,594.000 C 1052.214,594.000 1055.274,597.659 1057.581,605.213 C 1059.174,610.431 1059.483,614.391 1059.401,628.500 C 1059.267,651.568 1055.596,673.614 1047.328,701.000 C 1030.094,758.084 1002.661,804.303 961.517,845.571 C 951.608,855.510 939.225,867.031 934.000,871.172 C 885.647,909.497 830.941,932.732 770.561,940.591 C 759.181,942.072 720.200,943.265 711.500,942.399 Z"/><path fill="url(#g1_2)" fill-rule="evenodd" d="M 804.023,796.750 C 803.509,795.513 801.717,791.110 800.041,786.966 C 796.138,777.319 786.536,762.469 779.215,754.760 C 776.072,751.450 768.490,744.533 762.367,739.389 C 746.425,725.997 738.378,716.531 728.474,699.524 C 727.591,698.008 727.044,698.512 724.556,703.131 C 718.668,714.066 713.319,720.824 700.280,733.805 C 680.595,753.402 673.484,763.882 666.898,783.000 C 664.093,791.144 662.704,793.829 660.709,794.967 C 658.382,796.294 657.940,796.255 656.068,794.562 C 653.524,792.259 653.395,787.731 655.527,775.508 C 658.774,756.885 667.215,740.136 681.853,723.267 C 702.475,699.501 709.123,686.040 710.627,665.000 L 711.234,656.500 700.867,666.579 C 688.057,679.033 684.116,682.235 666.500,694.498 C 636.181,715.604 624.120,728.246 611.626,752.017 C 606.310,762.131 605.624,763.000 602.962,763.000 C 598.522,763.000 597.722,760.453 599.502,751.992 C 603.915,731.013 617.774,709.609 638.161,692.288 C 643.202,688.005 648.632,683.375 650.227,682.000 L 653.127,679.500 630.314,679.761 C 603.510,680.067 587.250,681.300 573.767,684.047 C 546.827,689.537 518.532,702.616 493.140,721.316 C 486.234,726.402 484.934,726.791 482.609,724.466 C 480.484,722.341 481.814,719.216 488.645,710.281 C 504.288,689.821 528.457,673.001 554.424,664.506 C 570.788,659.153 581.708,657.879 614.500,657.497 C 646.335,657.126 653.161,656.265 667.238,650.844 C 679.404,646.159 690.734,637.570 697.003,628.282 C 698.437,626.157 698.815,626.106 706.000,627.066 C 715.376,628.320 737.390,628.306 745.984,627.040 C 751.675,626.202 752.584,626.294 753.415,627.793 C 755.863,632.208 766.239,641.663 773.000,645.639 C 788.222,654.591 803.640,657.716 839.032,659.021 C 852.654,659.523 868.597,660.646 874.461,661.517 C 903.722,665.862 928.431,677.335 950.448,696.801 C 956.962,702.561 967.737,714.882 971.141,720.465 C 973.621,724.530 973.573,728.683 971.038,729.488 C 968.562,730.274 967.127,729.475 958.500,722.506 C 950.275,715.862 931.465,704.465 920.409,699.427 C 902.649,691.334 881.956,685.478 862.500,683.041 C 853.465,681.910 806.864,679.910 806.083,680.621 C 805.556,681.101 804.517,680.355 818.500,689.536 C 833.846,699.611 849.355,714.761 856.842,726.991 C 863.719,738.224 868.229,749.952 868.381,757.000 L 868.500,762.500 865.007,762.500 C 861.677,762.500 861.321,762.142 857.397,754.823 C 851.345,743.539 845.245,735.499 835.855,726.434 C 825.585,716.518 819.005,711.869 798.500,700.041 C 776.193,687.173 767.826,681.366 755.117,669.929 C 749.049,664.468 743.932,660.000 743.745,660.000 C 742.925,660.000 744.983,675.430 746.497,680.639 C 748.515,687.581 753.902,698.481 759.098,706.140 C 761.203,709.242 769.387,718.242 777.285,726.140 C 791.783,740.638 797.339,747.704 803.000,758.844 C 809.694,772.018 814.441,791.541 812.165,796.538 C 810.637,799.890 805.383,800.027 804.023,796.750 Z"/><path fill="url(#g1_3)" fill-rule="evenodd" d="M 913.459,772.688 C 907.089,769.652 903.551,765.466 902.043,759.179 C 898.815,745.725 908.938,734.176 923.062,735.198 C 933.851,735.979 941.000,743.812 941.000,754.856 C 941.000,769.452 926.444,778.877 913.459,772.688 Z"/><path fill="url(#g1_4)" fill-rule="evenodd" d="M 535.655,779.541 C 528.070,776.837 522.988,769.499 523.016,761.290 C 523.037,755.445 525.964,749.927 531.343,745.595 C 534.846,742.774 535.826,742.500 542.428,742.500 C 548.769,742.500 550.185,742.856 553.800,745.362 C 563.238,751.902 564.897,766.120 557.186,774.376 C 551.600,780.357 543.435,782.315 535.655,779.541 Z"/><path fill="url(#g1_5)" fill-rule="evenodd" d="M 669.316,860.118 C 659.987,855.745 656.748,844.225 662.222,834.884 C 665.199,829.805 666.755,828.907 718.494,802.417 C 742.388,790.184 746.064,788.592 750.494,788.560 C 760.833,788.486 768.081,794.970 768.802,804.937 C 769.268,811.376 767.927,814.866 763.339,819.154 C 761.778,820.614 743.204,830.667 722.065,841.495 C 679.627,863.233 677.535,863.971 669.316,860.118 Z"/><path fill="url(#g1_6)" fill-rule="evenodd" d="M 857.757,826.684 C 852.866,824.405 848.022,818.813 846.501,813.693 C 841.706,797.544 858.261,782.938 873.509,789.865 C 880.734,793.147 885.977,801.206 885.994,809.054 C 886.004,813.452 881.081,821.918 876.908,824.680 C 872.343,827.700 862.212,828.761 857.757,826.684 Z"/><path fill="url(#g1_7)" fill-rule="evenodd" d="M 594.459,834.120 C 582.914,828.876 579.492,813.700 587.664,803.987 C 599.635,789.761 623.000,797.971 623.000,816.403 C 623.000,821.994 621.628,825.691 618.186,829.376 C 612.288,835.691 602.309,837.686 594.459,834.120 Z"/><path fill="url(#g1_8)" fill-rule="evenodd" d="M 794.695,872.904 C 790.639,870.763 785.547,863.765 784.467,858.848 C 783.294,853.510 785.861,846.086 790.474,841.474 C 798.643,833.305 810.369,833.316 818.554,841.502 C 831.421,854.368 822.358,875.106 803.934,874.956 C 800.496,874.928 797.102,874.174 794.695,872.904 Z"/></svg></div>
           </div>
         </div>
       </div>
@@ -364,13 +509,13 @@
       </div>
       <div class="cv-grid">
         <div class="cv-col">
-          <h3><span class="cvic">🎓</span>Education</h3>
+          <h3><span class="cvic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.8 12 4.6l9.5 4.2L12 13 2.5 8.8Z"/><path d="M6.8 10.7v4.6c0 .6 2.2 2.4 5.2 2.4s5.2-1.8 5.2-2.4v-4.6"/><path d="M21.5 8.8v5"/></svg></span>Education</h3>
           <div class="timeline">
             <div class="tl-item"><div class="yr">2022.02</div><div class="ti">Ph.D., School of Life Sciences</div><div class="ds">Kyungpook National University</div></div>
             <div class="tl-item"><div class="yr">2013.02</div><div class="ti">M.S., School of Life Sciences</div><div class="ds">Kyungpook National University</div></div>
             <div class="tl-item"><div class="yr">2011.02</div><div class="ti">B.A., Applied Biology and Chemistry</div><div class="ds">Kyungpook National University</div></div>
           </div>
-          <h3 style="margin-top:22px"><span class="cvic">💼</span>Experience</h3>
+          <h3 style="margin-top:22px"><span class="cvic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="7.6" width="18.4" height="12" rx="2.2"/><path d="M8.8 7.6V5.9a2 2 0 0 1 2-2h2.4a2 2 0 0 1 2 2v1.7"/><path d="M2.8 12.6h18.4"/></svg></span>Experience</h3>
           <div class="timeline">
             <div class="tl-item"><div class="yr">2026.02 – Present</div><div class="ti">Research Professor, Advanced Bio-resource Research Center</div><div class="ds">Kyungpook National University</div></div>
             <div class="tl-item"><div class="yr">2022.03 – 2026.01</div><div class="ti">Postdoctoral Fellow, Infection Disease Center</div><div class="ds">Korea Research Institute of Bioscience and Biotechnology (KRIBB). Advisor Choong-Min Ryu</div></div>
@@ -378,11 +523,11 @@
           </div>
         </div>
         <div class="cv-col">
-          <h3><span class="cvic">🏆</span>Awards</h3>
+          <h3><span class="cvic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15.2" r="4.4"/><path d="M8.6 11.3 6.2 3.6M15.4 11.3 17.8 3.6M9.1 3.6h5.8"/></svg></span>Awards</h3>
           <ul class="awards">
             <li><span class="yr">2024</span><span>Excellence Award, Postdoctoral Research Achievement Competition, KRIBB</span></li>
           </ul>
-          <h3 style="margin-top:22px"><span class="cvic">💰</span>Grants</h3>
+          <h3 style="margin-top:22px"><span class="cvic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.6" rx="7.1" ry="2.9"/><path d="M4.9 6.6v5c0 1.6 3.2 2.9 7.1 2.9s7.1-1.3 7.1-2.9v-5"/><path d="M4.9 11.6v5c0 1.6 3.2 2.9 7.1 2.9s7.1-1.3 7.1-2.9v-5"/></svg></span>Grants</h3>
           <ul class="awards">
             <li><span class="yr">2025.04 – Present</span><span>Sejong Science Fellowship, Ministry of Science and ICT of Korea</span></li>
           </ul>
@@ -392,9 +537,12 @@
 
     <!-- RESEARCH -->
     <section class="panel" id="research">
-      <div class="panel-head">
-        <div class="eyebrow">Research</div>
-        <h2 class="section-title">Research Interests</h2>
+      <div class="panel-head head-char">
+        <div>
+          <div class="eyebrow">Research</div>
+          <h2 class="section-title">Research Interests</h2>
+        </div>
+        <img class="head-mascot" src="char_research.png" alt="">
       </div>
       <div class="about-body">
         <p>I am interested in the social networking systems that plants build through their microbiome and in the ecological functions of these systems. In particular, I aim to understand how plant-microbe and plant-plant interactions enhance plant resistance and resilience, not only to biotic stresses such as pathogens and pests, but also to abiotic stresses such as drought, salinity, and environmental pollutants.</p>
@@ -402,31 +550,86 @@
       </div>
       <div class="topics">
         <div class="tcard">
-          <div class="tnum">01</div>
+          <div class="tnum"></div>
           <div>
             <h4>Plant Social Network System</h4>
-            <p>Plants build social networks through their microbiome. I study how plant-microbe and plant-plant interactions are established and how these networks enhance resistance and resilience to biotic and abiotic stresses.</p>
+            <div class="t-split">
+            <div>
+              <figure class="t-figwrap">
+                <img src="fig_sns.jpg" alt="Plant social networking system: cry for help, cue generation, perception and priming, and resilience response">
+              </figure>
+              <div class="t-links">
+                <a class="jbadge" href="https://doi.org/10.1016/j.tplants.2026.10.001" target="_blank" rel="noopener"><b>TPS</b><span>Trends in Plant Science, 2026</span></a>
+              </div>
+            </div>
+            <div>
+              <p>Under stress, plants adjust their root exudates to recruit beneficial microorganisms, a reaction known as the cry-for-help response. The recruited microbes strengthen the plant&rsquo;s defenses through induced systemic resistance (ISR) and, by way of changes in volatile compounds and root exudates, may also prepare neighboring plants for stress. The concept that links these shifts in the microbial community to information transfer between plants is the <b>plant social networking system (pSNS)</b>.</p>
+              <p>We are interested in these plant&ndash;microbiome interactions and in the plant-to-plant communication they mediate. In particular, we ask which chemical signals a stressed plant uses to recruit microorganisms, how the recruited microbes regulate the production and transmission of plant signals, and what changes those signals induce in the defense responses and microbial communities of neighboring plants.</p>
+              <p>Our ultimate aim is to decode the chemical language that plants and microbes use in ecosystems, to understand how the defense of one plant extends into the stress response of its neighbors, and to apply this knowledge to improving crop health and environmental resilience.</p>
+            </div>
+          </div>
           </div>
         </div>
         <div class="tcard">
-          <div class="tnum">02</div>
+          <div class="tnum"></div>
           <div>
-            <h4>Insect-mediated Plastic Biooxidation and Waste Valorization</h4>
-            <p>I investigate how insect- and insect gut microbiome-derived enzymes oxidize and degrade recalcitrant plastics, and how insect biorefinery can convert waste streams, including residual algal biomass, into valuable resources.</p>
+            <h4>Plastic Bio-oxidation</h4>
+            <div class="t-split">
+            <div>
+              <figure class="t-figwrap">
+                <img src="fig_plastic.png" alt="Intestinal oxidation of polyethylene and polystyrene in Zophobas atratus">
+              </figure>
+              <div class="t-links">
+                <a class="jbadge" href="https://doi.org/10.1016/j.jare.2026.05.024" target="_blank" rel="noopener"><b>JAR</b><span>Journal of Advanced Research, 2026</span></a>
+                <a class="jbadge" href="https://doi.org/10.1016/j.jhazmat.2024.136264" target="_blank" rel="noopener"><b>JHM</b><span>Journal of Hazardous Materials, 2024</span></a>
+              </div>
+            </div>
+            <div>
+              <p>Plastics are used briefly and discarded, yet they remain in the environment for decades. Polyethylene, polystyrene, and polypropylene are especially resistant to biodegradation, since their stable carbon backbones leave no site for enzymes to act on. Oxidation is therefore essential to their breakdown. Environmental oxidation by ultraviolet radiation is generally slow, but enzymes derived from certain organisms can oxidize plastics within 24 hours.</p>
+              <p>These enzymes are our interest. Insect guts in particular are a rich repository of them, and one that remains insufficiently explored. We identify candidate genes by transcriptomic analysis and whole-genome sequencing, and validate their function through molecular cloning and heterologous expression.</p>
+              <p>We have recently extended this work beyond plastics to other recalcitrant organic pollutants, focusing on the persistent compounds found in pharmaceuticals and personal care products (PPCPs).</p>
+            </div>
+          </div>
           </div>
         </div>
         <div class="tcard">
-          <div class="tnum">03</div>
+          <div class="tnum"></div>
           <div>
-            <h4>Microalgae-based Water Remediation</h4>
-            <p>I explore microalgae and their associated microbiomes for the removal of pollutants and nutrients from contaminated water, linking remediation with biomass production and carbon reduction.</p>
+            <h4>Microbiome Research</h4>
+            <div class="t-split">
+              <div>
+                <figure class="t-figwrap">
+                  <img src="fig_microbiome.png" alt="Circle-packing view of root-associated fungal genera grouped by phylum" onerror="const s=this.closest('.t-split'); if(s) s.classList.add('nofig')">
+                </figure>
+              </div>
+              <div>
+                <p>In nature, microorganisms form complex ecological relationships through metabolic exchange, cooperation, and competition. These interactions shape the functions of microbial communities and influence a wide range of biological processes, from host physiology to ecosystem nutrient cycling.</p>
+                <p>Our research spans microbial ecology and environmental biotechnology, exploring the diverse roles of microbiomes across biological and environmental systems. From a holobiome perspective, we investigate the roles of microorganisms in insect growth and metamorphosis, plant growth promotion, and the conservation and recovery of endangered species. We also explore the use of microbial communities, including oxygenic photogranules (OPGs), to address environmental challenges such as wastewater treatment and waste degradation.</p>
+                <p>We integrate microbiome profiling with multi-omics approaches, including genomics, transcriptomics, and metabolomics, to identify key microorganisms and characterize their functions. We further construct synthetic microbial communities (SynComs) to elucidate the mechanisms underlying microbial interactions and metabolic exchange. Ultimately, we aim to translate this knowledge into the rational design of microbial communities with specific functional capabilities.</p>
+              </div>
+            </div>
           </div>
         </div>
         <div class="tcard">
-          <div class="tnum">04</div>
+          <div class="tnum"></div>
           <div>
             <h4>Novel Species Identification and Bio-resource Discovery</h4>
-            <p>I isolate and characterize novel bacterial species from plant rhizospheres and unique habitats, describing their taxonomy and exploring their functional potential as biological resources.</p>
+            <div class="t-split">
+              <div>
+                <figure class="t-figwrap">
+                  <img src="fig_sem.jpg" alt="Scanning electron micrograph of rod-shaped bacterial isolates">
+                </figure>
+                <div class="t-links">
+                  <a class="jbadge" href="https://doi.org/10.4014/jmb.2211.11024" target="_blank" rel="noopener"><b>JMB</b><span>J. Microbiol. Biotechnol., 2023</span></a>
+                  <a class="jbadge" href="https://doi.org/10.1007/s10482-021-01634-3" target="_blank" rel="noopener"><b>AvL</b><span>Antonie van Leeuwenhoek, 2021</span></a>
+                </div>
+              </div>
+              <div>
+                <p>We still do not know how many microbial species exist on Earth. The microorganisms discovered and characterized to date represent only a small fraction of the microbial diversity found in nature. Throughout their evolutionary history, microorganisms have developed diverse metabolic capabilities and survival strategies to adapt to a wide range of environments. This largely unexplored diversity may harbor a wealth of undiscovered genetic resources and biological functions.</p>
+                <p>We isolate microorganisms from diverse environments and identify their closest relatives through phylogenetic analysis of 16S rRNA gene sequences. We establish their taxonomic novelty by integrating comparative analyses of morphological, physiological, and biochemical characteristics with whole-genome-based phylogenomic analyses and genomic similarity assessments. We publish formal descriptions of novel species in the <i>International Journal of Systematic and Evolutionary Microbiology</i> (IJSEM).</p>
+                <p>Beyond taxonomic characterization, we explore whole-genome sequences to identify genes encoding novel enzymes and previously uncharacterized metabolic pathways. Through these efforts, we aim to deepen our understanding of microbial diversity and evolution while uncovering genetic resources with potential applications in agriculture, environmental management, and biotechnology.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -434,19 +637,33 @@
 
     <!-- NEWS -->
     <section class="panel" id="news">
-      <div class="panel-head">
-        <div class="eyebrow">Latest Updates</div>
-        <h2 class="section-title">News</h2>
+      <div class="panel-head head-char">
+        <div>
+          <div class="eyebrow">Latest Updates</div>
+          <h2 class="section-title">News</h2>
+        </div>
+        <img class="head-mascot" src="char_news.png" alt="">
       </div>
       <div class="news-list" id="news-list"></div>
     </section>
 
     <!-- PUBLICATIONS -->
     <section class="panel" id="publications">
-      <div class="panel-head">
-        <div class="eyebrow">Publications</div>
-        <h2 class="section-title">Publications</h2>
+      <div class="panel-head head-char">
+        <div>
+          <div class="eyebrow">Publications</div>
+          <h2 class="section-title">Publications</h2>
+        </div>
+        <img class="head-mascot" src="char_pub.png" alt="">
       </div>
+      <p class="pub-scholar">Full and up-to-date list on
+        <a href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar &#8599;</a></p>
+      <div class="pub-tools">
+        <input id="pub-q" type="search" placeholder="Search title, author, journal, species&hellip;" autocomplete="off">
+        <div class="chips" id="pub-chips"></div>
+      </div>
+      <div class="pub-count" id="pub-count"></div>
+      <div class="pub-empty" id="pub-empty" hidden>No matching papers.</div>
       <div class="pub-wrap">
       <h3 class="pub-cat">Journals</h3>
       <div class="year-group">
@@ -640,23 +857,22 @@
 
     <!-- CONTACT -->
     <section class="panel" id="contact">
-      <div class="panel-head">
-        <div class="eyebrow">Get in Touch</div>
-        <h2 class="section-title">Contact &amp; Links</h2>
-        <p class="section-sub">Open to research collaboration, joint projects, and visits.</p>
+      <div class="panel-head head-char">
+        <div>
+          <div class="eyebrow">Get in Touch</div>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-sub">Open to research collaboration, joint projects, and visits.</p>
+        </div>
+        <img class="head-mascot" src="char_contact.png" alt="">
       </div>
       <div class="contact-box">
         <div>
-          <div class="info-row"><div class="ic">✉️</div><div><div class="lbl">Email</div><div class="val"><a href="mailto:jinsoo@knu.ac.kr">jinsoo@knu.ac.kr</a></div></div></div>
-          <div class="info-row"><div class="ic">🏛️</div><div><div class="lbl">Affiliation</div><div class="val">Advanced Bio-resource Research Center, Kyungpook National University</div></div></div>
-          <div class="info-row"><div class="ic">📍</div><div><div class="lbl">Address</div><div class="val">R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566, South Korea</div></div></div>
+          <div class="info-row"><div class="ic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="2.4"/><path d="m3.4 6.6 7.4 5.4a2 2 0 0 0 2.4 0l7.4-5.4"/></svg></div><div><div class="lbl">Email</div><div class="val"><a href="mailto:jinsoo@knu.ac.kr">jinsoo@knu.ac.kr</a></div></div></div>
+          <div class="info-row"><div class="ic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.6 12 4.4l8.8 5.2"/><path d="M5.6 9.6v8.6M10 9.6v8.6M14 9.6v8.6M18.4 9.6v8.6"/><path d="M3 19.8h18"/></svg></div><div><div class="lbl">Affiliation</div><div class="val">Advanced Bio-resource Research Center, Kyungpook National University</div></div></div>
+          <div class="info-row"><div class="ic"><svg class="cvsvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.4c0 5.3-6.1 10-8 10.9-1.9-.9-8-5.6-8-10.9a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.2" r="2.8"/></svg></div><div><div class="lbl">Address</div><div class="val">R217, Biology Building, 80 Daehak-ro, Buk-gu, Daegu 41566, South Korea</div></div></div>
         </div>
-        <div class="links-panel">
-          <h4>Links</h4>
-          <div class="link-btns">
-            <a href="https://scholar.google.com/citations?user=eMH-5wcAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
-            <a href="https://orcid.org/0000-0003-1034-5144" target="_blank" rel="noopener">ORCID</a>
-          </div>
+        <div class="links-panel art">
+          <img src="char_team.png" alt="" aria-hidden="true">
         </div>
       </div>
     </section>
@@ -666,7 +882,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Jin-Soo Son. All rights reserved.</div>
+    <div>© Jin-Soo Son. All rights reserved.</div>
   </div>
 </footer>
 
@@ -720,6 +936,65 @@
   });
   const burger=document.getElementById("burger");
   burger.addEventListener("click",()=>menu.classList.toggle("open"));
+
+  /* ── Publications 검색 및 연도 필터 ── */
+  (function(){
+    const q=document.getElementById("pub-q");
+    const chips=document.getElementById("pub-chips");
+    const countEl=document.getElementById("pub-count");
+    const emptyEl=document.getElementById("pub-empty");
+    if(!q||!chips) return;
+    const items=[...document.querySelectorAll("#publications .pub-item")];
+    items.forEach(it=>{
+      const g=it.closest(".year-group");
+      const yl=g?g.querySelector(".year-label"):null;
+      it.dataset.year=yl?yl.textContent.trim():"";
+      it.dataset.text=it.textContent.replace(/\s+/g," ").toLowerCase();
+    });
+    const years=[...new Set(items.map(i=>i.dataset.year).filter(Boolean))]
+                 .sort((a,b)=>b.localeCompare(a));
+    const recent=years.slice(0,7);
+    const older=years.slice(7);
+    const btns=["All",...recent];
+    if(older.length) btns.push("Earlier");
+    chips.innerHTML=btns.map((y,i)=>
+      `<button class="chip${i===0?" on":""}" data-y="${y}">${y}</button>`).join("");
+
+    let year="All";
+    function apply(){
+      const term=q.value.trim().toLowerCase();
+      let shown=0;
+      items.forEach(it=>{
+        const okY = year==="All" || (year==="Earlier" ? older.includes(it.dataset.year)
+                                                      : it.dataset.year===year);
+        const okT = !term || it.dataset.text.includes(term);
+        const ok = okY && okT;
+        it.hidden=!ok;
+        if(ok) shown++;
+      });
+      document.querySelectorAll("#publications .year-group").forEach(g=>{
+        g.hidden=![...g.querySelectorAll(".pub-item")].some(i=>!i.hidden);
+      });
+      document.querySelectorAll("#publications .pub-cat").forEach(c=>{
+        let n=c.nextElementSibling, any=false;
+        while(n && !n.classList.contains("pub-cat")){
+          if(n.classList.contains("year-group") && !n.hidden) any=true;
+          n=n.nextElementSibling;
+        }
+        c.hidden=!any;
+      });
+      countEl.textContent=`${shown} of ${items.length} papers`;
+      emptyEl.hidden=shown>0;
+    }
+    q.addEventListener("input",apply);
+    chips.addEventListener("click",e=>{
+      const b=e.target.closest(".chip"); if(!b) return;
+      year=b.dataset.y;
+      chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));
+      apply();
+    });
+    apply();
+  })();
 
 </script>
 </body>
